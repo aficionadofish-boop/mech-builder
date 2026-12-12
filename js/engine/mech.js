@@ -49,7 +49,7 @@ export function deriveMech(data, mechIn, pilot = null) {
   const endurance = pilot?.flags?.endurance || 0;
 
   const r = {
-    frame, bulk, items: [], issues, slots: [], noMount: [], modules: [], weapons: [], internalsTable: [],
+    frame, bulk, items: [], issues, slots: [], noMount: [], modules: [], weapons: [], internalsTable: [], externalsTable: [], externalsDie: 'd6',
     capacity: 0, spaceUsed: 0, spaceLeft: 0,
     output: 0, pips: 0, shift: 0, reallocations: 0, draw: 0, drawAll: 0, powerLeft: 0, off: [],
     listCost: 0, freeValue: 0, cost: 0, budget: R.prebuiltBudget, budgetMode: pilotMode ? 'pilot' : 'prebuilt', creditsLeft: 0,
@@ -119,7 +119,7 @@ export function deriveMech(data, mechIn, pilot = null) {
       else seen.set(part.group, item);
     }
     if (part.cat === 'amp') {
-      // Damage type (briefing) and keywords (start of every fight), building.md Symphony amps.
+      // Damage type and keywords, both picked at the mission briefing (building.md Symphony amps). The saved pick is the usual one.
       const AMP = data.amp;
       if (it.dtype == null) addItemIssue(item, 'AMP_TYPE_MISSING', {});
       else if (!AMP.dtypes.includes(it.dtype)) addItemIssue(item, 'AMP_TYPE_BAD', { dtype: it.dtype });
@@ -233,7 +233,7 @@ export function deriveMech(data, mechIn, pilot = null) {
     reinfOn.set(tgt.uid, item);
     item.targetUid = tgt.uid;
   }
-  // Modules a reinforcement can go on: the head, every weapon and every internal (rules.md §4), with who holds each.
+  // Modules a reinforcement can go on: the head, every weapon and every internal, life support included (rules.md §4), with who holds each.
   r.reinfTargets = r.items
     .filter(i => i.st.integrity != null && i.part.group !== 'module-reinf' && i.part.group !== 'frame-reinf')
     .map(i => ({ key: i.part.group === 'sensors' ? 'head' : i.uid, uid: i.uid, kind: i.part.group === 'sensors' ? 'head' : isWeapon(i.part) ? 'weapon' : 'internal', by: reinfOn.get(i.uid)?.uid ?? null }));
@@ -269,7 +269,7 @@ export function deriveMech(data, mechIn, pilot = null) {
       // rules.md §6: a laser's damage = its pips (up to its max); each pip on a Reload weapon cuts Reload by 1.
       if (w.part.laser) { if (n > w.st.maxPips) addItemIssue(w, 'PIPS_OVER_WEAPON', { pips: n, max: w.st.maxPips }); }
       else if (w.part.reload) { if (n > w.part.reload) addItemIssue(w, 'PIPS_OVER_WEAPON', { pips: n, max: w.part.reload }); }
-      else addItemIssue(w, 'PIPS_NO_EFFECT', {});
+      else addItemIssue(w, 'PIPS_NOT_ALLOWED', {});   // only lasers and Reload weapons take WEP pips
     }
   }
 
@@ -358,6 +358,11 @@ export function deriveMech(data, mechIn, pilot = null) {
     });
     r.internalsTable = coreFirst.map((m, i) => ({ roll: i + 1, name: m.name, uid: m.uid, core: m.core }));
     r.internalsDie = r.internalsTable.length > 10 ? 'd20' : 'd10';
+    // Externals for the d6 roll, numbered E1 to E6 in sheet order: torso, arms, legs, head (weapons are W1 onward).
+    const extOrder = ['torso', 'arm-L', 'arm-R', 'leg-L', 'leg-R'];
+    const head = r.modules.find(m => m.kind === 'head');
+    r.externalsTable = [...extOrder.map(k => r.modules.find(m => m.key === k)), head || { key: 'head', name: 'Head (no sensors)', integrity: null, armor: null, mod: mm.head, kind: 'head' }]
+      .map((m, i) => ({ no: `E${i + 1}`, roll: i + 1, key: m.key, uid: m.uid ?? null, name: m.name, module: m }));
   }
 
   // ---- weapons (sheet lines): hit with the pilot bonus, damage, Strength after grade
@@ -377,6 +382,7 @@ export function deriveMech(data, mechIn, pilot = null) {
     if (p.laser) hitText = 'auto (lock)';
     const wepPips = r.pipsAlloc.wepBy ? (Number(r.pipsAlloc.wepBy[item.uid]) || 0) : null;
     const w = {
+      no: `W${r.weapons.length + 1}`,
       uid: item.uid, id: p.id, name: weaponName(data, p, { grade: item.grade }), type: p.name, grade: item.grade,
       size: p.size, cat: p.cat, aim: p.aim, mount: p.mount, slotId: item.slotId, stabilized: item.stabilized,
       hit, hitText, pilotBonus: p.grapple ? (bsl ? reflex : half) : bonus,
@@ -389,7 +395,9 @@ export function deriveMech(data, mechIn, pilot = null) {
       // With WEP pips: the laser's damage this round and the Reload left after the cut (rules.md §6).
       dmgNow: p.laser ? Math.min(wepPips ?? 0, st.maxPips) : st.dmg,
       reloadNow: p.reload != null ? Math.max(0, p.reload - (wepPips ?? 0)) : null,
-      silent: item.issues.some(i => i.code === 'AMP_SILENT' || i.code === 'AMP_NO_VOICE')
+      silent: item.issues.some(i => i.code === 'AMP_SILENT' || i.code === 'AMP_NO_VOICE'),
+      // Amps: the keywords are the usual pick, chosen again at each mission briefing.
+      keywordsAtBriefing: p.cat === 'amp'
     };
     if (p.laser && w.wep === 0) issues.push(issue('LASER_NO_PIPS', { uid: item.uid, name: p.name }));
     r.weapons.push(w);

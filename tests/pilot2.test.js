@@ -67,13 +67,12 @@ test('implants: duplicates, repeatable prosthetics and hearts, Symph instrument 
 test('implant packages: The Psycho burns 1 and costs 39, The Priest 29 with a free mechadendrite', () => {
   const psy = applyPackage(data, { species: 'human', path: [3, 3, 3, 3], implants: ['extra-heart'] }, 'psycho');
   assert.equal(psy.implants.length, IMPLANT_PACKAGES[0].implants.length);   // the heart already fitted counts
-  assert.equal(psy.burned, 1);
+  assert.equal(psy.burned ?? 0, 0);                                     // the engine counts the transplant burn
   const t = derivePilot(data, psy);
   assert.equal(t.spend.implants, 39);
-  assert.ok(!codes(t).includes('CONVERSION_BURN'));
-  assert.equal(applyPackage(data, psy, 'psycho').burned, 1);           // applying again changes nothing
-  const pri = applyPackage(data, { species: 'human', path: [3, 3, 3, 3] }, 'priest');
-  pri.implants.push('mechadendrite-medical');
+  assert.equal(t.willpower.burnedConversion, 1);
+  assert.equal(applyPackage(data, psy, 'psycho').implants.length, psy.implants.length);   // applying again changes nothing
+  const pri = applyPackage(data, { species: 'human', path: [3, 3, 3, 3] }, 'priest', 'mechadendrite-medical');
   assert.equal(derivePilot(data, pri).spend.implants, 29);
 });
 

@@ -12,36 +12,43 @@ export function defaultPilot() {
     name: '', callsign: '', player: '', notes: '',
     species: null, path: [null, null, null, null], dots: {}, specialty: null, armor: 'medium',
     choices: {}, hatred: {}, giveUp: {}, xp: 0, levelUps: [], implants: [], gear: { weapons: [], items: [] },
-    vials: 0, marks: 0, burned: 0, spent: 0, sold: []
+    vials: 0, marks: 0, burned: 0, spent: 0, sold: [], plugged: null
   };
 }
 
-// Implant packages (implants.md, Packages): fitting fees as a set. `burn`: the transplant burn of a full conversion.
-// The Priest's mechadendrites are free and not part of the list.
+// Implant packages (implants.md, Packages): fitting fees as a set. `burn`: the transplant burn of a full conversion
+// (the engine counts it on its own, see derivePilot). `choice`: The Priest's one mechadendrite of the player's choice (free).
+export const MECHADENDRITE_IDS = ['mechadendrite-medical', 'mechadendrite-industrial', 'mechadendrite-manipulator'];
 export const IMPLANT_PACKAGES = [
   {
-    id: 'psycho', name: 'The Psycho', src: 'implants.md:74', burn: 1,
+    id: 'psycho', name: 'The Psycho', src: 'implants.md:76', burn: 1,
     implants: ['full-conversion', 'extra-heart', 'extra-heart', 'titanium-skeleton', 'enhanced-muscles', 'sensory-shield-overhaul',
       'pneumatic-fists', 'heat-sight', 'mobility-hooks', 'calorie-storage', 'kill-counter']
   },
-  { id: 'priest', name: 'The Priest', src: 'implants.md:79', burn: 0, implants: ['mechadendrite-port', 'machine-link', 'night-vision-eyes', 'secondary-computer'] }
+  { id: 'priest', name: 'The Priest', src: 'implants.md:81', burn: 0, implants: ['mechadendrite-port', 'machine-link', 'night-vision-eyes', 'secondary-computer'],
+    choice: { label: 'mechadendrite', options: MECHADENDRITE_IDS } }
 ];
 
 // Implants that can be fitted more than once: prosthetics (two hands, two eyes) and extra hearts (implants.md: each adds one use).
 export function implantRepeatable(def) { return !!def && (def.kind === 'prosthetic' || def.id === 'extra-heart'); }
 
-// Adds a package's implants that the pilot lacks (counting repeats) to a mutable pilot. A new full conversion also burns its point.
-export function applyPackage(data, pilot, pkgId) {
+// Adds a package's implants that the pilot lacks (counting repeats) to a mutable pilot. The conversion's Willpower burn
+// is counted by derivePilot, so `burned` stays as it is. `choice`: The Priest's mechadendrite (default: the first option);
+// it is added unless the pilot owns it already, and it becomes the plugged-in one.
+export function applyPackage(data, pilot, pkgId, choice = null) {
   const pkg = IMPLANT_PACKAGES.find(p => p.id === pkgId);
   if (!pkg) return pilot;
   pilot.implants = [...(pilot.implants || [])];
   const have = {};
   for (const x of pilot.implants) { const id = typeof x === 'string' ? x : x.id; have[id] = (have[id] || 0) + 1; }
-  const hadConversion = !!have['full-conversion'];
   const want = {};
   for (const id of pkg.implants) want[id] = (want[id] || 0) + 1;
+  if (pkg.choice) {
+    const pick = pkg.choice.options.includes(choice) ? choice : pkg.choice.options[0];
+    want[pick] = Math.max(want[pick] || 0, 1);
+    pilot.plugged = pick;
+  }
   for (const [id, n] of Object.entries(want)) for (let k = have[id] || 0; k < n; k++) pilot.implants.push(id);
-  if (pkg.burn && !hadConversion) pilot.burned = (pilot.burned || 0) + pkg.burn;
   return pilot;
 }
 
@@ -111,6 +118,7 @@ export function pathPartSales(data, t, mechParts = [], frameId = null) {
     const sold = soldN[pp.key] || 0;
     const out = { key: pp.key, label: pp.label, src: pp.src, qty: pp.qty, installed, sold, spare: Math.max(0, pp.qty - installed - sold), value: null, sellable: true, reason: '' };
     if (pp.special === 'stolen-frame') { out.sellable = false; out.reason = issue('SOLD_NOT_SELLABLE', { label: pp.label }).text; }
+    else if (pp.heirloom) { out.sellable = false; out.reason = issue('SOLD_HEIRLOOM', { label: pp.label }).text; }
     else if (pp.special === 'reactor-by-frame' && !pp.part) { out.sellable = false; out.reason = issue('SOLD_NEEDS_FRAME', { label: pp.label }).text; }
     else if (!pp.part) { out.sellable = false; out.reason = issue('SOLD_NEEDS_CHOICE', { label: pp.label }).text; }
     else out.value = Math.ceil(listPrice(data, pp.part, pp.grade, frameId, { torpedoes: pp.torpedoes }) * R.saleFraction);
@@ -419,7 +427,7 @@ export function derivePilot(data, pilotIn, opts = {}) {
   const conv = imps.some(x => x.id === 'full-conversion');
   const convDef = data.implantRules.fullConversion;
   let impDehum = 0, impFitting = 0, convBodyFitting = 0, impHP = 0, impMove = 0;
-  let mechadendrites = 0;
+  const dendrites = [];   // mechadendrites owned (implants.md: several owned, one plugged in at a time)
   const hasPort = imps.some(x => /mechadendrite-port/.test(x.id));
   const seen = {};
   for (const x of imps) {
@@ -428,6 +436,7 @@ export function derivePilot(data, pilotIn, opts = {}) {
       issues.push(issue('IMPLANT_DUPLICATE', { name: x.id === 'full-conversion' ? convDef.name : data.implant[x.id]?.name || x.id }));
     }
     if (x.id === 'full-conversion') {
+      if (sp && data.implantRules.conversionForbidden.includes(P.species)) issues.push(issue('CONVERSION_NOT_AB'));
       t.implants.push({ ...convDef, kind: 'conversion' });
       impFitting += convDef.fitting;
       impDehum += convDef.dehum;
@@ -435,13 +444,11 @@ export function derivePilot(data, pilotIn, opts = {}) {
     }
     const def = data.implant[x.id];
     if (!def) { issues.push(issue('IMPLANT_UNKNOWN', { id: x.id })); continue; }
-    t.implants.push(def);
+    if (def.kind === 'mechadendrite') { dendrites.push(def.id); t.implants.push({ ...def }); }
+    else t.implants.push(def);
     if (P.species === 'nocturn' && data.implantRules.nocturnForbidden.includes(def.id)) issues.push(issue('IMPLANT_FORBIDDEN', { name: def.name }));
     if (P.species === 'symph' && data.implantRules.symphVoice.includes(def.id)) { issues.push(issue('IMPLANT_NO_VOICE', { name: def.name })); t.flags.noVoice = true; }
-    if (def.kind === 'mechadendrite') {
-      mechadendrites++;
-      if (!hasPort) issues.push(issue('IMPLANT_NEEDS_PORT', { name: def.name }));
-    }
+    if (def.kind === 'mechadendrite' && !hasPort) issues.push(issue('IMPLANT_NEEDS_PORT', { name: def.name }));
     const dh = conv && def.kind === 'body' ? 0 : def.dehum || 0;
     impDehum += dh;
     if (conv && def.kind === 'body' && x.conversion !== false) convBodyFitting += def.fitting;
@@ -451,17 +458,29 @@ export function derivePilot(data, pilotIn, opts = {}) {
     if (def.brainStemLink) t.flags.brainStemLink = true;
   }
   impFitting += Math.ceil(convBodyFitting * convDef.bodyImplantFittingFraction);
-  if (mechadendrites > data.implantRules.mechadendritesAtOnce) issues.push(issue('MECHADENDRITE_LIMIT', { count: mechadendrites, max: data.implantRules.mechadendritesAtOnce }));
-  if (conv && !(P.burned >= convDef.burn)) issues.push(issue('CONVERSION_BURN'));
+  // One mechadendrite plugged in (`pilot.plugged`, default the first owned); the others are spares.
+  if (P.plugged != null && !dendrites.includes(P.plugged)) issues.push(issue('MECHADENDRITE_NOT_OWNED', { id: P.plugged }));
+  const plugged = dendrites.includes(P.plugged) ? P.plugged : dendrites[0] ?? null;
+  for (const im of t.implants) if (im.kind === 'mechadendrite') im.plugged = im.id === plugged;
+  t.mechadendrites = { owned: [...new Set(dendrites)], plugged, atOnce: data.implantRules.mechadendritesAtOnce };
+  if (t.mechadendrites.owned.length > data.implantRules.mechadendritesAtOnce) {
+    issues.push(issue('MECHADENDRITE_SPARE', { count: t.mechadendrites.owned.length, plugged: data.implant[plugged]?.name || plugged }));
+  }
+  // The transplant always burns its point, on top of any earlier burns (`pilot.burned` holds the other burns).
+  const convBurn = conv ? convDef.burn : 0;
+  if (conv) issues.push(issue('CONVERSION_BURNED', { burn: convBurn }));
   if (sp && (sp.implantDehum === 0 || sp.dehumFixed != null)) impDehum = 0;
 
   // ---- willpower, HP, dodge, move
-  const wilMax = Math.max(0, t.stats.willpower - (P.burned || 0));
-  if ((P.burned || 0) > t.stats.willpower) issues.push(issue('BURN_OVER', { burned: P.burned, stat: t.stats.willpower }));
+  const otherBurns = P.burned || 0;
+  const burnedTotal = otherBurns + convBurn;
+  const wilMax = Math.max(0, t.stats.willpower - burnedTotal);
+  if (otherBurns > t.stats.willpower) issues.push(issue('BURN_OVER', { burned: otherBurns, stat: t.stats.willpower }));
+  else if (burnedTotal > t.stats.willpower) issues.push(issue('CONVERSION_BURN_OVER', { burn: convBurn, stat: t.stats.willpower, other: otherBurns }));
   const spent = Math.max(0, P.spent || 0);
   if (spent > wilMax) issues.push(issue('WILLPOWER_SPENT_OVER', { spent, max: wilMax }));
   t.willpower = {
-    max: wilMax, pool: Math.max(0, wilMax - spent), spent: Math.min(spent, wilMax), burned: P.burned || 0, stat: t.stats.willpower,
+    max: wilMax, pool: Math.max(0, wilMax - spent), spent: Math.min(spent, wilMax), burned: burnedTotal, burnedOther: otherBurns, burnedConversion: convBurn, stat: t.stats.willpower,
     spends: sp?.willpowerSpends || R.willpowerSpends.default,
     firstFree: !!sp?.firstSpendFree,
     allyReroll: t.stats.fellowship >= R.dehumanized.fellowshipAt || air
@@ -543,7 +562,8 @@ export function derivePilot(data, pilotIn, opts = {}) {
   }
   if (weaponSlots > C.weapons) issues.push(issue('GEAR_WEAPONS_OVER', { count: weaponSlots, max: C.weapons }));
   if (itemSlots > C.items) issues.push(issue('GEAR_ITEMS_OVER', { count: itemSlots, max: C.items }));
-  t.gear = { armor: t.armor, weapons, items, weaponSlots, itemSlots, limits: C };
+  // Nocturn blood vials take no carry slots (pilots.md, Pilot gear).
+  t.gear = { armor: t.armor, weapons, items, weaponSlots, itemSlots, limits: C, vials: { qty: P.vials || 0, slots: 0 } };
 
   // ---- money: earned (base + species + path + sold path parts) minus vials, implant fittings, priced gear
   const soldKeys = P.sold || [];
@@ -552,6 +572,7 @@ export function derivePilot(data, pilotIn, opts = {}) {
     const pp = t.parts.find(p => p.key === key);
     if (!pp) { issues.push(issue('SOLD_UNKNOWN', { key })); continue; }
     if (pp.special === 'stolen-frame') { issues.push(issue('SOLD_NOT_SELLABLE', { label: pp.label })); continue; }
+    if (pp.heirloom) { issues.push(issue('SOLD_HEIRLOOM', { label: pp.label })); continue; }
     if (!pp.part) { issues.push(issue(pp.special === 'reactor-by-frame' ? 'SOLD_NEEDS_FRAME' : 'SOLD_NEEDS_CHOICE', { label: pp.label })); continue; }
     soldN[key] = (soldN[key] || 0) + 1;
     if (soldN[key] > pp.qty) { issues.push(issue('SOLD_OVER', { label: pp.label, qty: pp.qty, sold: soldN[key] })); continue; }

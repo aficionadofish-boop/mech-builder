@@ -124,7 +124,7 @@ function giveUpRow(ctx, tr) {
   } else if (tr.giveUpRequested != null) {
     const iss = ctx.t.issues.find(i => i.area === 'traits' && /GIVE_UP/.test(i.code) && (i.row === tr.giveUpRequested || i.row === Number(tr.giveUpKey.slice(1))));
     if (iss) box.append(h('p', { class: 'give-up-state' }, issueBadge(iss), ' ', iss.text));
-  }
+  } else box.append(h('p', { class: 'give-up-state' }, led(false), ' Nothing given up: no melee bonus (the +1 comes only with a give-up).'));
   return box;
 }
 

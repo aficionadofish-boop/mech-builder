@@ -73,7 +73,7 @@ The saved state of one character. The mockup's `state.pilot` and `state.mech` al
 
 ```js
 {
-  version: 1,
+  version: 2,                      // 2 since v0.49c: `burned` no longer holds the full conversion's burn (older builds are migrated on load)
   pilot: {
     name: 'Mara Vance',
     species: 'human',              // human | symph | tyrell | rekar | ab | nocturn | kayarian
@@ -91,10 +91,11 @@ The saved state of one character. The mockup's `state.pilot` and `state.mech` al
     xp: 0,
     levelUps: [ { stat: 'reflex', trait: 'first-strike' }, { stat: 'willpower', trait: 'generic', choice: 'medic' } ],
     implants: ['brain-stem-link', { id: 'full-conversion' }, { id: 'dermal-weave', conversion: false }],
+    plugged: null,                 // the mechadendrite plugged in (an implant id); null = the first one owned
     gear: { weapons: ['marksman-rifle', 'pistol'], items: ['first-aid-kit', { id: 'med-stim', qty: 3 }] },
     vials: 2,                      // Nocturn blood vials bought
     marks: 0,                      // Dehumanized marks (deeds)
-    burned: 0,                     // Willpower burned for good
+    burned: 0,                     // Willpower burned for good, besides the full conversion's (the engine adds that one)
     sold: ['r2c4:0']               // path parts sold at half price (one entry per unit)
   },
   mech: {
@@ -164,7 +165,7 @@ const res = E.deriveBuild(data, build);            // { pilot, mech, money, issu
 - Chassis: `move`, `moveBase`, `charge`, `topSpeed`, `dodge`, `armor` (K, E, X on torso and limbs), `integrity` (torso, arm, leg), `shield` (size, value, threshold; prismatic: hp), `lock`, `initiative` (mod, lines, conditional), `improvised`, `freeTurns`.
 - Weapon lines also carry `wep` (its WEP pips), `dmgNow` (a laser's damage at those pips), `reloadNow` (Reload after the pip cut) and `silent` (an amp with the Tempo cockpit off or no voice).
 - Heat: `heatShed`, `heat` (full round), `heatBase` (without missiles and torpedoes), `heatMissiles`, `heatTorpedoes`, `heatNet`, `heatLines`.
-- Sheet: `modules` (torso, limbs, head, internals, weapons with integrity, armor, to-hit modifier), `internalsTable` (d10 or d20 numbers for random internal hits), `weapons` (name, hit with the pilot bonus, `hitLocked` with a targeting computer, damage, Strength, range, ammo and refills, heat, keywords, integrity, armor).
+- Sheet: `modules` (torso, limbs, head, internals, weapons with integrity, armor, to-hit modifier), `internalsTable` (d10 or d20 numbers for random internal hits), `externalsTable` (E1 to E6 for the d6), `weapons` (`no` W1 onward, name, hit with the pilot bonus, `hitLocked` with a targeting computer, damage, Strength, range, ammo and refills, heat, keywords, integrity, armor).
 - Money: `listCost`, `freeValue`, `cost` (paid), `budget`, `budgetMode`, `creditsLeft`. Then `issues`.
 
 ### Issues
@@ -186,8 +187,8 @@ Marked ⚠ in the rules or not written there; change them in the engine if the d
 - The Deserter's "weapon worth up to 12" excludes amps (Symph only).
 - Body implants fitted with a full conversion cost half (round up the total) unless marked `conversion: false`.
 - The prismatic shield threshold is SHD pips (it's B grade, so no grade modifier).
-- Amp keywords and damage types come from `building.md`, Symphony amps (`parts.json` `ampRules`, indexed as `data.amp`). A missing type or an open keyword slot is a note, not an error (both are picked at mission time).
-- WEP pips on a weapon that isn't a laser or a Reload weapon are a note (no effect); more than a laser's max pips or a weapon's Reload is a warning.
+- Amp keywords and damage types come from `building.md`, Symphony amps (`parts.json` `ampRules`, indexed as `data.amp`). A missing type or an open keyword slot is a note (both are picked at each mission briefing; the stored pick is the usual one).
+- WEP pips on a weapon that isn't a laser or a Reload weapon are an error (designer ruling); more than a laser's max pips or a weapon's Reload is a warning.
 - An empty torpedo tube makes no heat. An amp whose Tempo cockpit is switched off is silent (warning) and makes no heat.
 
 ### Pilot additions (phase 2a)
@@ -201,16 +202,33 @@ In `js/engine/pilot.js` (import from there):
 |---|---|
 | `whatIf(data, pilot, mutate, opts, before)` | derives the pilot before and after `mutate(copy)`: `added` / `removed` issues, `errors`, `warns`, `delta` (credits, available, dehum, hp, move, dodge, willpower, implants, gear, level). The desk uses it for every lock and tooltip |
 | `pathPartSales(data, report, mechParts, frameId)` | per path part: qty, installed in the mech (free, same `src`), sold, spare, sale value, sellable and the reason |
-| `IMPLANT_PACKAGES`, `applyPackage(data, pilot, id)` | The Psycho and The Priest; adds the missing implants (repeats counted), a new conversion burns 1 |
+| `IMPLANT_PACKAGES`, `applyPackage(data, pilot, id, choice)` | The Psycho and The Priest; adds the missing implants (repeats counted). The Priest adds the mechadendrite `choice` (`MECHADENDRITE_IDS`, default medical) and plugs it in |
 | `implantRepeatable(def)` | prosthetics and extra hearts |
 | `implantTiers(data, def)` | the 5+ / 8+ effects of the brain-stem link (and the Machine link) |
 | `genericSubOptions(data, def, species)`, `genericSubName` | terrains, or species languages (not the own one; Symphs speak the human one) |
 
-Report additions: `willpower.spent`, `.burned`, `.stat`; Hatred traits carry `giveUpKey`, `giveUp` (applied row), `giveUpRequested`, `giveUpOptions`, `melee`; generic traits carry `sub`, `subOptions`, `subKey`; `genericCounts`; `flags.hatredMelee` counts Hatreds that gave up a pick.
+Report additions: `willpower.spent`, `.burned` (all burns), `.burnedOther`, `.burnedConversion`, `.stat`; `mechadendrites` (`owned`, `plugged`, `atOnce`), plugged-in flags on mechadendrite implants; `gear.vials` (`qty`, `slots: 0`); Hatred traits carry `giveUpKey`, `giveUp` (applied row), `giveUpRequested`, `giveUpOptions`, `melee`; generic traits carry `sub`, `subOptions`, `subKey`; `genericCounts`; `flags.hatredMelee` counts Hatreds that gave up a pick.
 Issues from choices carry `area` (`parts`, `traits`, `level`) and `key`, so a panel can show its own.
 
 Readings added: Hatred give-ups apply from the last row up, so a Hatred whose own pick is given up loses its give-up (`GIVE_UP_LAPSED`).
-Only prosthetics and extra hearts may be fitted twice (`IMPLANT_DUPLICATE`). The stolen frame can't be sold. The +1 melee of Hatred needs a given-up pick.
+Only prosthetics and extra hearts may be fitted twice (`IMPLANT_DUPLICATE`). The stolen frame and Heirloom items can't be sold (`SOLD_NOT_SELLABLE`, `SOLD_HEIRLOOM`). The +1 melee of Hatred needs a given-up pick.
+
+### Designer rulings (v0.49c)
+
+| Ruling | Engine |
+|---|---|
+| Several mechadendrites owned, one plugged in; swap outside a fight | `pilot.plugged`, `MECHADENDRITE_SPARE` (info), `MECHADENDRITE_NOT_OWNED` |
+| The same implant only once, except prosthetics and extra hearts | `IMPLANT_DUPLICATE` |
+| Blood vials take no carry slots | `gear.vials.slots` 0; item slots unchanged |
+| Heirloom items and the stolen frame can't be sold | `SOLD_HEIRLOOM`, `SOLD_NOT_SELLABLE`; `pathPartSales` locks the key with the reason |
+| Full conversion always burns 1 Willpower, on top of earlier burns | added by the engine (`CONVERSION_BURNED` info, `CONVERSION_BURN_OVER`); `migratePilot` takes it out of version 1 builds |
+| Hatred's +1 melee only with a give-up | trait `melee`, `flags.hatredMelee` |
+| No full conversion for Artificial Beings | `CONVERSION_NOT_AB` (`rules.conversionForbidden`) |
+| The Priest includes one mechadendrite of choice | `applyPackage(..., 'priest', choice)` |
+| Amp keywords picked at each mission briefing; the site keeps the usual pick | `AMP_KEYWORDS_OPEN` text, weapon line `keywordsAtBriefing` |
+| WEP pips only on lasers and Reload weapons | `PIPS_NOT_ALLOWED` (error) |
+| Module reinforcement may go on life support | `reinfTargets` lists life support as an internal |
+| Sheet numbering: externals E1 to E6 (d6), weapons W1 onward | `externalsTable`, `externalsDie`, weapon line `no` |
 
 ## Tests
 
@@ -229,6 +247,7 @@ node --test "tests/*.test.js"      (or: npm test)
 | `tests/engine.test.js` | one test per rule: path, stats, money, Dehumanized, Hatred give-up, level-ups, implants (The Psycho, The Priest), gear, sizes, mounts, grades, one-of-each, frame limits, Symph parts, power, pips, path parts, names, `checkAdd`, heat |
 | `tests/pilot2.test.js` | generic sub-choices, give-up chains, implant duplicates and packages, Willpower spent and burned, selling path parts, `whatIf` |
 | `tests/extract.test.js` | `tools/extract.py --check`: the data files match the rules files |
+| `tests/rulings.test.js` | one test per designer ruling of v0.49c (mechadendrites, duplicates, vials, selling, conversion burn and migration, Hatred melee, Artificial Beings, The Priest, amp keywords, WEP pips, life support reinforcement, sheet numbering) |
 | `tests/store.test.js` | phase 3: the 7 pregen demos are legal; compact builds and share links round-trip every number and stay under 1,200 characters; `sanitizeBuild` reads the export wrapper, a bare build and a saved state, refuses junk and lists dropped ids; amp keywords, critical bands and the Symph feature names come from the rules files |
 
 A failing pregen test lists each number as "engine X, expected Y". If the engine is right and the document is wrong, the document needs fixing (the tests copy the documents' numbers on purpose).
@@ -255,7 +274,7 @@ Browser (`js/store.js`, no rules):
 - Share links: `#b=z<base64url of deflate-raw JSON>` (`CompressionStream`), or `#b=j<base64url JSON>` without it. About 550 to 700 characters for the pregens. `main.js` reads the hash on load and on `hashchange`, checks it with `sanitizeBuild`, stores an unsaved build on screen in the roster, loads the shared one on the sheet and clears the hash.
 - Files: `exportFile` downloads `<name>.mech.json` (the wrapper plus `rules` and `exported`); `pickJsonFile` opens the picker.
 
-The sheet (`js/sheet/view.js`, `css/sheet.css`) is laid out at 1400 × 966 px (the ratio of A4 minus 8 mm margins) and shown with CSS `zoom`: it fits the window when that keeps at least 90 %, otherwise it fits the width and scrolls. Print CSS hides everything else and zooms the page to 0.755 (A4) or 1.088 (A3); `main.js` writes the `@page` size into `#page-style` from `ui.paper`. `beforeprint` renders the sheet, so Ctrl+P prints it from any screen. The sheet reads `deriveBuild` only: externals are E1 to E6 in sheet order (torso, arms, legs, head), internals use `internalsTable`, weapons `mech.weapons` with the name from `names.js` (the header toggle).
+The sheet (`js/sheet/view.js`, `css/sheet.css`) is laid out at 1400 × 966 px (the ratio of A4 minus 8 mm margins) and shown with CSS `zoom`: it fits the window when that keeps at least 90 %, otherwise it fits the width and scrolls. Print CSS hides everything else and zooms the page to 0.755 (A4) or 1.088 (A3); `main.js` writes the `@page` size into `#page-style` from `ui.paper`. `beforeprint` renders the sheet, so Ctrl+P prints it from any screen. The sheet reads `deriveBuild` only: externals are E1 to E6 from `externalsTable` (torso, arms, legs, head), internals use `internalsTable`, weapons `mech.weapons` with the name from `names.js` (the header toggle).
 
 ## The screens (UI notes)
 
@@ -314,7 +333,7 @@ Swapping the mech art: the drawings in `art/mechs/` come from `tools/make_mech_a
 
 - The heat gauge is one full round with every working weapon firing (lasers at their WEP pips, 2 when none are assigned; a full missile salvo; one torpedo per loaded tube; one amp).
 - The pips are one allocation (the first of a fight).
-- Amp keywords are stored on the amp; in play they are picked again at the start of every fight.
+- Amp keywords are stored on the amp as the usual pick; in play they are picked again at each mission briefing.
 - Path parts are free only with the pilot budget; on the 175 budget they are charged.
 
 ### Decisions and open questions
@@ -330,5 +349,5 @@ Kept in `screenshots/` locally (not in the repository). Phase 3: `sheet-*` (the 
 ### Still missing
 
 - Pilot: level 3 to 5 trait lists (rules not written yet), current HP and Dying tracking.
-- Mech: heat per round as a choice of what fires; a per-fight keyword pick for amps.
+- Mech: heat per round as a choice of what fires.
 - Mobile layout (below 1200 px the page scrolls sideways; the hangar needs about 680 px of height).

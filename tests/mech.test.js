@@ -61,7 +61,7 @@ test('WEP pips per weapon: laser damage and heat follow its pips, Reload drops b
   assert.equal(laser.dmgNow, 3);
   assert.equal(rail.reloadNow, 0);
   assert.equal(r.heatLines.find(l => l.label === 'Laser M').heat, 4);
-  assert.ok(itemCodes(r, 7).includes('PIPS_NO_EFFECT'));
+  assert.ok(itemCodes(r, 7).includes('PIPS_NOT_ALLOWED'));
   const over = deriveMech(data, mech('medium', [{ id: 'laser-s' }, { id: 'railgun' }], { frame: 'heavy', pips: { WEP: { 5: 4, 6: 2 } } }));
   assert.ok(itemCodes(over, 5).includes('PIPS_OVER_WEAPON'));
   assert.equal(over.weapons.find(w => w.id === 'laser-s').dmgNow, 3);

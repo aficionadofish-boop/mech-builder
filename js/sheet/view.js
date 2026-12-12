@@ -182,7 +182,7 @@ function pilotCol(data, p, P, res) {
         h('b', null, t.name), t.sub ? ` (${t.sub})` : '', h('span', { class: 'from' }, t.from), ' ', t.full ? t.text : firstSentence(t.text), t.extra ? `; ${t.extra}` : '')))
         : h('p', { class: 'muted' }, 'none')),
     P.implants.length ? section('Implants', 'sec-implants',
-      h('ul', { class: 'traits' }, P.implants.map(im => h('li', null, h('b', null, im.name), im.dehum ? h('span', { class: 'from' }, `D +${im.dehum}`) : null, ' ', firstSentence(im.text))))) : null,
+      h('ul', { class: 'traits' }, P.implants.map(im => h('li', null, h('b', null, im.name), im.kind === 'mechadendrite' ? h('span', { class: 'from' }, im.plugged ? 'plugged in' : 'spare') : null, im.dehum ? h('span', { class: 'from' }, `D +${im.dehum}`) : null, ' ', firstSentence(im.text))))) : null,
     gearSec(data, P),
     section('Credits', 'sec-credits',
       h('div', { class: 'credits' },
@@ -260,7 +260,7 @@ function weaponsSec(data, st, M, P) {
     const heat = w.heatText ? `${w.heatText}` : val(w.heat);
     const ammo = w.ammo == null ? dash : w.ammo;
     return h('tr', { class: w.silent ? 'silent' : '' },
-      h('td', { class: 'no' }, `W${i + 1}`),
+      h('td', { class: 'no' }, w.no || `W${i + 1}`),
       h('td', { class: 'nm' }, h('b', null, name), mode !== 'standard' || name !== w.name ? h('small', null, `${w.type} · ${w.grade}`) : h('small', null, w.type)),
       h('td', null, w.size || dash),
       h('td', null, mount, w.stabilized ? h('small', null, 'stabilizer') : null),
@@ -271,7 +271,7 @@ function weaponsSec(data, st, M, P) {
       h('td', { class: 'num' }, val(w.range)),
       h('td', { class: 'num' }, val(w.reload)),
       h('td', { class: 'ammo' }, h('span', { class: 'ammo-n' }, ammo, w.refills ? h('em', null, ` +${w.refills} refill${w.refills === 1 ? '' : 's'}`) : null), typeof ammo === 'number' && ammo <= 12 ? boxes(ammo) : null),
-      h('td', { class: 'kw' }, w.keywords.join(' · ') || dash, w.silent ? h('small', { class: 'warn' }, 'silent: Tempo cockpit off') : null),
+      h('td', { class: 'kw' }, w.keywords.join(' · ') || dash, w.keywordsAtBriefing ? h('small', null, 'usual pick; set at each briefing') : null, w.silent ? h('small', { class: 'warn' }, 'silent: Tempo cockpit off') : null),
       h('td', { class: 'num' }, `${val(w.integrity)}`),
       h('td', { class: 'num' }, `${w.armor || 0}`),
       h('td', { class: 'num' }, signed(moduleMod(data, part))));
@@ -291,16 +291,13 @@ function moduleMod(data, part) {
 }
 
 function externalsSec(M) {
-  const ext = M.modules.filter(m => !m.kind || m.kind === 'head');
-  const order = ['torso', 'arm-L', 'arm-R', 'leg-L', 'leg-R'];
-  const list = order.map(k => ext.find(m => m.key === k)).filter(Boolean);
-  const head = ext.find(m => m.kind === 'head');
-  list.push(head || { name: 'Head (no sensors)', integrity: null, armor: null, mod: 3 });
-  return section('Externals · roll d6', 'sec-ext',
+  // E1 to E6 from the engine (torso, arms, legs, head) for the d6 roll.
+  const list = (M.externalsTable || []).map(e => ({ ...e.module, no: e.no }));
+  return section(`Externals · roll ${M.externalsDie || 'd6'}`, 'sec-ext',
     h('table', { class: 'tbl mods-t' },
       h('thead', null, h('tr', null, ['#', 'Module', 'Int', 'Armor K/E/X', 'Mod', 'Damage', 'Overflow'].map(x => h('th', null, x)))),
       h('tbody', null, list.map((m, i) => h('tr', null,
-        h('td', { class: 'no' }, `E${i + 1}`), h('td', { class: 'nm' }, m.name), h('td', { class: 'num' }, val(m.integrity)),
+        h('td', { class: 'no' }, m.no || `E${i + 1}`), h('td', { class: 'nm' }, m.name), h('td', { class: 'num' }, val(m.integrity)),
         h('td', { class: 'num' }, m.armor == null ? dash : armorText(m.armor)), h('td', { class: 'num' }, m.mod == null ? dash : signed(m.mod)),
         h('td', { class: 'write' }), h('td', { class: 'write' }))))));
 }

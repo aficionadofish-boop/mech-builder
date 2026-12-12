@@ -7,6 +7,9 @@ import { getState, update } from '../state.js';
 import { weaponName } from '../names.js';
 import { lampKeys, led } from '../ui/controls.js';
 
+// The engine's reason for pips on a weapon that can't take them (rules.md §6: lasers and Reload weapons only).
+const issueText = it => it.issues.find(i => i.code === 'PIPS_NOT_ALLOWED')?.text || 'Only lasers and Reload weapons take WEP pips.';
+
 // Normalised copy of the saved allocation: WEP always an object { uid: pips }.
 export function readPips(mech) {
   const p = mech.pips || {};
@@ -103,7 +106,7 @@ export function createDistributor(data, { onHoverUid }) {
     const stray = Object.entries(cur.WEP).filter(([uid, n]) => n && !users.some(u => String(u.uid) === uid));
     for (const [uid, n] of stray) {
       const it = report.items.find(i => String(i.uid) === uid);
-      panel.append(row('', 'wep', it ? weaponName(it.part, it.grade) : `Part ${uid} (removed)`, h('span', { class: 'dist-none bad' }, `${n} pip${n === 1 ? '' : 's'}, no effect`),
+      panel.append(row('', 'wep', it ? weaponName(it.part, it.grade) : `Part ${uid} (removed)`, h('span', { class: 'dist-none bad', title: it ? issueText(it) : 'The weapon is gone.' }, `${n} pip${n === 1 ? '' : 's'}, not allowed`),
         h('button', { type: 'button', class: 'link-btn', onclick: () => setPool(report, 'WEP', 0, uid, null) }, 'Release'), { sub: true }));
     }
     if (!users.length) panel.append(h('p', { class: 'dist-note' }, 'No laser or Reload weapon installed: WEP pips have nothing to do.'));

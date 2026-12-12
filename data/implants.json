@@ -6,7 +6,7 @@
    "name": "Eye or ear",
    "kind": "prosthetic",
    "fitting": 2,
-   "src": "implants.md:19",
+   "src": "implants.md:20",
    "dehum": 0,
    "text": "Restores a lost part. No Dehumanized."
   },
@@ -15,7 +15,7 @@
    "name": "Hand",
    "kind": "prosthetic",
    "fitting": 2,
-   "src": "implants.md:20",
+   "src": "implants.md:21",
    "dehum": 0,
    "text": "Restores a lost part. No Dehumanized."
   },
@@ -24,7 +24,7 @@
    "name": "Arm or leg",
    "kind": "prosthetic",
    "fitting": 2,
-   "src": "implants.md:21",
+   "src": "implants.md:22",
    "dehum": 0,
    "text": "Restores a lost part. No Dehumanized."
   },
@@ -33,7 +33,7 @@
    "name": "Organ (lung, kidney, liver, stomach)",
    "kind": "prosthetic",
    "fitting": 2,
-   "src": "implants.md:22",
+   "src": "implants.md:23",
    "dehum": 0,
    "text": "Restores a lost part. No Dehumanized."
   },
@@ -42,7 +42,7 @@
    "name": "Heat sight (eyes)",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:29",
+   "src": "implants.md:30",
    "dehum": 0,
    "text": "See heat: no darkness or smoke penalty on foot, see warm bodies through thin walls. Silent-running mechs run hot: on foot you spot them at double the night range"
   },
@@ -51,7 +51,7 @@
    "name": "Night vision eyes",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:30",
+   "src": "implants.md:31",
    "dehum": 0,
    "text": "No darkness penalty on foot"
   },
@@ -60,7 +60,7 @@
    "name": "Sensory shield overhaul",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:31",
+   "src": "implants.md:32",
    "dehum": 0,
    "text": "Immune to concussion, flash and sonic weapons (stun grenades, sonic blasts)"
   },
@@ -69,7 +69,7 @@
    "name": "Kill counter",
    "kind": "body",
    "fitting": 1,
-   "src": "implants.md:32",
+   "src": "implants.md:33",
    "dehum": 0,
    "text": "A tally of your kills projected onto your retina, always in the corner of your vision"
   },
@@ -78,7 +78,7 @@
    "name": "Calorie storage",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:33",
+   "src": "implants.md:34",
    "dehum": 0,
    "text": "Go without food for months"
   },
@@ -87,7 +87,7 @@
    "name": "Mobility hooks",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:34",
+   "src": "implants.md:35",
    "dehum": 0,
    "text": "Retractable spikes through ports in your skin: climb walls and hang from ceilings at your normal move"
   },
@@ -96,7 +96,7 @@
    "name": "Retractable claws",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:35",
+   "src": "implants.md:36",
    "dehum": 0,
    "text": "Pilot melee weapon (+1, 2 K, Str 2) that takes no weapon slot. +1 to climb onto an enemy mech and to hold on while riding",
    "weapon": true
@@ -106,7 +106,7 @@
    "name": "Secondary computer (welded to your back)",
    "kind": "body",
    "fitting": 2,
-   "src": "implants.md:36",
+   "src": "implants.md:37",
    "dehum": 0,
    "text": "+1 to hacking checks, +2 with a Machine link"
   },
@@ -115,7 +115,7 @@
    "name": "Enhanced legs (pair)",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:37",
+   "src": "implants.md:38",
    "dehum": 1,
    "text": "+1 pilot movement (the max-3 cap still applies)",
    "move": 1
@@ -125,7 +125,7 @@
    "name": "Enhanced arm: blade",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:38",
+   "src": "implants.md:39",
    "dehum": 1,
    "text": "Built-in blade: +1, 2 K, Str 3, takes no weapon slot, can't be taken away",
    "weapon": true
@@ -135,7 +135,7 @@
    "name": "Enhanced arm: gun",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:39",
+   "src": "implants.md:40",
    "dehum": 1,
    "text": "Built-in gun, as a pistol, takes no weapon slot, can't be found by a pat-down",
    "weapon": true
@@ -145,7 +145,7 @@
    "name": "Pneumatic fists",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:40",
+   "src": "implants.md:41",
    "dehum": 1,
    "text": "Your hands are weapons: 3 K, Str 3, ignores 1 armor, take no weapon slot",
    "weapon": true
@@ -155,7 +155,7 @@
    "name": "Enhanced muscles",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:41",
+   "src": "implants.md:42",
    "dehum": 1,
    "text": "+1 pilot movement (the max-3 cap still applies), common restraints can't hold you, your fists are lethal (1 K), pilot melee weapons +2 damage",
    "move": 1
@@ -165,7 +165,7 @@
    "name": "Dermal weave",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:42",
+   "src": "implants.md:43",
    "dehum": 1,
    "text": "+2 pilot HP",
    "hp": 2
@@ -175,7 +175,7 @@
    "name": "Extra heart",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:43",
+   "src": "implants.md:44",
    "dehum": 1,
    "text": "Once per mission, when human-scale harm would take you to 0 HP, stay at 1. Each extra heart adds one use"
   },
@@ -184,7 +184,7 @@
    "name": "Bio-dynamo",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:44",
+   "src": "implants.md:45",
    "dehum": 1,
    "text": "Your blood flow makes electricity: your powered gear never runs out, and you can power small devices by touch"
   },
@@ -193,7 +193,7 @@
    "name": "Synthetic circulation and lungs",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:45",
+   "src": "implants.md:46",
    "dehum": 1,
    "text": "You feel no pain (pain effects don't apply). Immune to poison, gas, ash and anything else carried in the air (not vacuum). You can sprint for hours"
   },
@@ -202,7 +202,7 @@
    "name": "Shock spine",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:46",
+   "src": "implants.md:47",
    "dehum": 1,
    "text": "Ignore up to 3 fall damage (every fall off a riding mech)"
   },
@@ -211,7 +211,7 @@
    "name": "Black Mamba gland (throat)",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:47",
+   "src": "implants.md:48",
    "dehum": 1,
    "text": "Poison spit: +0, range 2, 2 damage ignoring armor, the target must pass a normal Willpower check or lose its actions next round (no move, no attack) . Ruins a Symph's singing voice"
   },
@@ -220,7 +220,7 @@
    "name": "Mechadendrite port",
    "kind": "body",
    "fitting": 5,
-   "src": "implants.md:48",
+   "src": "implants.md:49",
    "dehum": 1,
    "text": "Socket for mechadendrites (below)"
   },
@@ -229,7 +229,7 @@
    "name": "Titanium skeleton",
    "kind": "body",
    "fitting": 8,
-   "src": "implants.md:49",
+   "src": "implants.md:50",
    "dehum": 2,
    "text": "Armor 1 against all human-scale weapons",
    "pilotArmor": 1
@@ -239,7 +239,7 @@
    "name": "Medical",
    "kind": "mechadendrite",
    "fitting": 0,
-   "src": "implants.md:55",
+   "src": "implants.md:56",
    "dehum": 0,
    "text": "Counts as a first aid kit, heal checks are easy (4) instead of normal",
    "needs": "mechadendrite-port"
@@ -249,7 +249,7 @@
    "name": "Industrial",
    "kind": "mechadendrite",
    "fitting": 0,
-   "src": "implants.md:56",
+   "src": "implants.md:57",
    "dehum": 0,
    "text": "Lift up to 750 kg when braced",
    "needs": "mechadendrite-port"
@@ -259,7 +259,7 @@
    "name": "Manipulator",
    "kind": "mechadendrite",
    "fitting": 0,
-   "src": "implants.md:57",
+   "src": "implants.md:58",
    "dehum": 0,
    "text": "Counts as a toolkit",
    "needs": "mechadendrite-port"
@@ -269,7 +269,7 @@
    "name": "Brain-stem link",
    "kind": "brain",
    "fitting": 10,
-   "src": "implants.md:63",
+   "src": "implants.md:64",
    "dehum": 2,
    "text": "pilots.md: +1 initiative, Smart weapons add half Reflex, more at Dehumanized 5+ and 8+",
    "brainStemLink": true
@@ -279,7 +279,7 @@
    "name": "Machine link",
    "kind": "brain",
    "fitting": 20,
-   "src": "implants.md:64",
+   "src": "implants.md:65",
    "dehum": 2,
    "text": "Control any machine you plug into with your mind. Some need hacking first, and some still fight back. Brain viruses exist: plugging into a hostile system can mean a hacking check to keep it out of your head (GM's call). Also works as a brain-stem link in your mech",
    "brainStemLink": true
@@ -301,5 +301,8 @@
  "symphVoice": [
   "black-mamba-gland"
  ],
- "mechadendritesAtOnce": 1
+ "mechadendritesAtOnce": 1,
+ "conversionForbidden": [
+  "ab"
+ ]
 }

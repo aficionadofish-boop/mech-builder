@@ -128,7 +128,7 @@ export function partOptions(it, ctx) {
     }
   }
 
-  // Symphony amp: damage type at the briefing, two keyword slots at the start of every fight.
+  // Symphony amp: damage type and two keyword slots, both picked at each mission briefing; the saved pick is the usual one.
   if (p.cat === 'amp') {
     const { dtypes: AMP_DTYPES, keywords: AMP_KEYWORDS, keyword: AMP_KEYWORD, slots: AMP_KEYWORD_SLOTS } = data.amp;
     const chosen = Array.isArray(it.keywords) ? it.keywords.filter(k => AMP_KEYWORD[k]) : [];
@@ -142,7 +142,7 @@ export function partOptions(it, ctx) {
       })
     }), h('span', { class: 'opt-v' }, 'briefing, whole mission'));
     opt(`Keys ${slots}/${AMP_KEYWORD_SLOTS}`, ledKeys({
-      label: 'Amp keywords', values: chosen,
+      label: 'Amp keywords (usual pick)', values: chosen,
       options: AMP_KEYWORDS.map(k => ({
         value: k.id, label: k.name, title: k.text,
         disabled: slots + k.slots > AMP_KEYWORD_SLOTS || (k.dtype && it.dtype !== k.dtype)
@@ -152,7 +152,7 @@ export function partOptions(it, ctx) {
         q.keywords = on ? [...list, k] : list;
       })
     }));
-    note('Song: ignores every shield. One voice: one amp sings per round. Amps M and L fire at −2 while engaged unless Brawler. Keywords are picked at the start of every fight.');
+    note('Song: ignores every shield. One voice: one amp sings per round. Amps M and L fire at −2 while engaged unless Brawler. Keywords are picked at each mission briefing, like the damage type; the builder keeps your usual pick.');
   }
 
   if (p.tempo && pilot?.species && !pilot.flags?.symph) note('Does nothing for a pilot who isn\'t a Symph.');

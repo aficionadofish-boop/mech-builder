@@ -17,7 +17,7 @@
     "willpower"
    ],
    "credits": 15,
-   "src": "origins.md:21",
+   "src": "origins.md:22",
    "art": "art/species/human.svg",
    "specialty": {
     "pick": "any"
@@ -40,7 +40,7 @@
     "willpower"
    ],
    "credits": 15,
-   "src": "origins.md:22",
+   "src": "origins.md:23",
    "art": "art/species/symph.svg",
    "short": "Symph",
    "specialty": {
@@ -65,7 +65,7 @@
     "reflex"
    ],
    "credits": 5,
-   "src": "origins.md:23",
+   "src": "origins.md:24",
    "art": "art/species/tyrell.svg",
    "parts": [
     {
@@ -96,7 +96,7 @@
     "willpower"
    ],
    "credits": 0,
-   "src": "origins.md:24",
+   "src": "origins.md:25",
    "art": "art/species/rekar.svg",
    "specialty": {
     "fixed": "salvage"
@@ -118,7 +118,7 @@
     "reflex"
    ],
    "credits": 10,
-   "src": "origins.md:25",
+   "src": "origins.md:26",
    "art": "art/species/ab.svg",
    "short": "Artificial",
    "specialty": {
@@ -142,7 +142,7 @@
     "fellowship"
    ],
    "credits": 30,
-   "src": "origins.md:26",
+   "src": "origins.md:27",
    "art": "art/species/nocturn.svg",
    "specialty": {
     "pick": [
@@ -155,7 +155,7 @@
    },
    "feature": {
     "name": "Vitae",
-    "text": "Blood vials are bought (2 credits each). Drinking one is free, even in the cockpit, and heals 2 HP, any number per fight. The first vial in a fight also gives +1 Reflex for the rest of that fight.",
+    "text": "Blood vials are bought (2 credits each). Drinking one is free, even in the cockpit, and heals 2 HP, any number per fight. The first vial in a fight also gives +1 Reflex for the rest of that fight. Vials take no carry slots.",
     "names": [
      "Vitae"
     ]
@@ -172,7 +172,7 @@
     "willpower"
    ],
    "credits": 5,
-   "src": "origins.md:27",
+   "src": "origins.md:28",
    "art": "art/species/kayarian.svg",
    "parts": [
     {
@@ -211,7 +211,7 @@
      "traits": [
       "decadence"
      ],
-     "src": "origins.md:46"
+     "src": "origins.md:47"
     },
     {
      "col": 2,
@@ -226,7 +226,7 @@
      "traits": [
       "muscle-memory"
      ],
-     "src": "origins.md:47"
+     "src": "origins.md:48"
     },
     {
      "col": 3,
@@ -239,7 +239,7 @@
      "traits": [
       "chain-of-command"
      ],
-     "src": "origins.md:48"
+     "src": "origins.md:49"
     },
     {
      "col": 4,
@@ -259,7 +259,7 @@
      "traits": [
       "ambusher"
      ],
-     "src": "origins.md:49"
+     "src": "origins.md:50"
     },
     {
      "col": 5,
@@ -276,7 +276,7 @@
        "label": "Module reinf. ×2"
       }
      ],
-     "src": "origins.md:50"
+     "src": "origins.md:51"
     },
     {
      "col": 6,
@@ -296,7 +296,7 @@
      "traits": [
       "scavenger"
      ],
-     "src": "origins.md:51"
+     "src": "origins.md:52"
     }
    ]
   },
@@ -310,7 +310,7 @@
      "name": "Bought a Commission",
      "credits": 40,
      "dehum": 0,
-     "src": "origins.md:57"
+     "src": "origins.md:58"
     },
     {
      "col": 2,
@@ -327,7 +327,7 @@
        "label": "Non-energy melee weapon (pick)"
       }
      ],
-     "src": "origins.md:58"
+     "src": "origins.md:59"
     },
     {
      "col": 3,
@@ -344,7 +344,7 @@
      "traits": [
       "battle-plan"
      ],
-     "src": "origins.md:59"
+     "src": "origins.md:60"
     },
     {
      "col": 4,
@@ -364,7 +364,7 @@
      "traits": [
       "generic"
      ],
-     "src": "origins.md:60"
+     "src": "origins.md:61"
     },
     {
      "col": 5,
@@ -382,7 +382,7 @@
        "label": "Torpedo tube"
       }
      ],
-     "src": "origins.md:61"
+     "src": "origins.md:62"
     },
     {
      "col": 6,
@@ -395,7 +395,7 @@
        "label": "Light frame (armor +1)"
       }
      ],
-     "src": "origins.md:62"
+     "src": "origins.md:63"
     }
    ]
   },
@@ -416,7 +416,7 @@
       "hatred"
      ],
      "hatredHint": "the people who exposed you",
-     "src": "origins.md:68"
+     "src": "origins.md:69"
     },
     {
      "col": 2,
@@ -431,7 +431,7 @@
       "hatred"
      ],
      "hatredHint": "the rival you beat",
-     "src": "origins.md:69"
+     "src": "origins.md:70"
     },
     {
      "col": 3,
@@ -455,7 +455,7 @@
       "hatred"
      ],
      "hatredHint": "the besiegers",
-     "src": "origins.md:70"
+     "src": "origins.md:71"
     },
     {
      "col": 4,
@@ -469,7 +469,7 @@
       "hatred"
      ],
      "hatredHint": "whoever ordered it, or the victims' people",
-     "src": "origins.md:71"
+     "src": "origins.md:72"
     },
     {
      "col": 5,
@@ -494,7 +494,7 @@
       "hatred"
      ],
      "hatredHint": "whoever wiped out your unit",
-     "src": "origins.md:72"
+     "src": "origins.md:73"
     },
     {
      "col": 6,
@@ -526,7 +526,7 @@
       "hatred"
      ],
      "hatredHint": "the army you left",
-     "src": "origins.md:73"
+     "src": "origins.md:74"
     }
    ]
   },
@@ -544,7 +544,7 @@
       "sound-constitution",
       "endurance"
      ],
-     "src": "origins.md:79"
+     "src": "origins.md:80"
     },
     {
      "col": 2,
@@ -554,7 +554,7 @@
      "traits": [
       "fortune"
      ],
-     "src": "origins.md:80"
+     "src": "origins.md:81"
     },
     {
      "col": 3,
@@ -566,7 +566,7 @@
       "infamous"
      ],
      "hatredHint": "any group or person you choose",
-     "src": "origins.md:81"
+     "src": "origins.md:82"
     },
     {
      "col": 4,
@@ -576,7 +576,7 @@
      "traits": [
       "air-of-authority"
      ],
-     "src": "origins.md:82"
+     "src": "origins.md:83"
     },
     {
      "col": 5,
@@ -586,7 +586,7 @@
      "traits": [
       "heirloom"
      ],
-     "src": "origins.md:83"
+     "src": "origins.md:84"
     },
     {
      "col": 6,
@@ -596,7 +596,7 @@
      "traits": [
       "generic"
      ],
-     "src": "origins.md:84"
+     "src": "origins.md:85"
     }
    ]
   }

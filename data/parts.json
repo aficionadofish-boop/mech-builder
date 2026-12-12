@@ -303,7 +303,7 @@
    "id": "module-reinf",
    "name": "Structural reinforcement (module)",
    "cat": "internal",
-   "effect": "+1 armor to one module (a weapon, an internal or the head); once per module",
+   "effect": "+1 armor to one module (a weapon, an internal or the head; life support counts as an internal); once per module",
    "src": "building.md:85",
    "space": 2,
    "cost": 3,

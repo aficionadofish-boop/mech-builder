@@ -35,7 +35,7 @@
   "hatred": {
    "name": "Hatred",
    "from": "Every Row 4 pick (defining moment), Vengeance (Row 5). No limit: you can hate several",
-   "text": "Name a specific group tied to your defining moment. −2 to every non-hostile roll with them. You may give up all upsides of one earlier pick on the chart (not your species): its dot (you start with fewer dots), credits, parts, trait and unlocks. Its downsides stay (Dehumanized). In exchange, +1 to melee attack rolls against them",
+   "text": "Name a specific group tied to your defining moment. −2 to every non-hostile roll with them. You may give up all upsides of one earlier pick on the chart (not your species): its dot (you start with fewer dots), credits, parts, trait and unlocks. Its downsides stay (Dehumanized). In exchange, +1 to melee attack rolls against them. The +1 comes only with a give-up",
    "src": "traits.md:46",
    "named": true,
    "giveUp": true
@@ -76,7 +76,7 @@
   "heirloom": {
    "name": "Heirloom",
    "from": "Pride (Row 5)",
-   "text": "Choose one item, yours from the start (below)",
+   "text": "Choose one item, yours from the start (below). It can't be sold: it belongs to the family",
    "src": "traits.md:52",
    "choice": "heirloom"
   },

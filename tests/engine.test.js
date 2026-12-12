@@ -96,7 +96,7 @@ test('level-ups: XP thresholds, level 2 list, generic limits', () => {
 });
 
 test('implants: fittings, conversion at half price, Nocturn blood system, mechadendrite port', () => {
-  const psycho = derivePilot(data, { species: 'human', path: [3, 3, 3, 3], burned: 1,
+  const psycho = derivePilot(data, { species: 'human', path: [3, 3, 3, 3],
     implants: ['full-conversion', 'extra-heart', 'extra-heart', 'titanium-skeleton', 'enhanced-muscles', 'sensory-shield-overhaul',
       'pneumatic-fists', 'heat-sight', 'mobility-hooks', 'calorie-storage', 'kill-counter'] });
   assert.equal(psycho.spend.implants, 39);      // implants.md, The Psycho
@@ -106,7 +106,7 @@ test('implants: fittings, conversion at half price, Nocturn blood system, mechad
   assert.equal(priest.dehum - derivePilot(data, { species: 'human', path: [3, 3, 3, 3] }).dehum, 3);
   assert.ok(codes(derivePilot(data, { species: 'nocturn', path: [1, 1, 1, 1], implants: ['extra-heart'] })).includes('IMPLANT_FORBIDDEN'));
   assert.ok(codes(derivePilot(data, { species: 'human', path: [1, 1, 1, 1], implants: ['mechadendrite-medical'] })).includes('IMPLANT_NEEDS_PORT'));
-  assert.ok(codes(derivePilot(data, { species: 'human', path: [1, 1, 1, 1], implants: ['full-conversion'] })).includes('CONVERSION_BURN'));
+  assert.ok(codes(derivePilot(data, { species: 'human', path: [1, 1, 1, 1], implants: ['full-conversion'] })).includes('CONVERSION_BURNED'));
 });
 
 test('gear: two weapons, five item slots, three single-use items per slot, priced anti-mech gear', () => {

@@ -53,7 +53,7 @@
       ],
       "src": "pilots.md:59", "match": "(3–5 −1, 6–8 −2, 9–10 −3)"
     },
-    "specialtyBonus": { "value": 2, "src": "origins.md:33", "match": "**Specialty:** +2 on pilot checks" },
+    "specialtyBonus": { "value": 2, "src": "origins.md:34", "match": "**Specialty:** +2 on pilot checks" },
     "willpowerSpends": { "value": { "default": 1, "human": 2 }, "src": "pilots.md:37", "match": "Only one spend per fight (Humans: two, the first free" },
     "carry": { "value": { "armor": 1, "weapons": 2, "items": 5, "stack": 3 }, "src": "pilots.md:93", "match": "Carry limit: your armor, two weapons and five other items. Up to 3 of the same single-use item" },
     "signatureInstrument": {
@@ -63,23 +63,24 @@
     },
     "fullConversion": {
       "value": { "id": "full-conversion", "name": "Full conversion", "dehum": 4, "fitting": 20, "bodyImplantFittingFraction": 0.5, "burn": 1 },
-      "src": "implants.md:67", "match": "**Dehumanized +4** up front, then every body implant in that body costs no more Dehumanized"
+      "src": "implants.md:68", "match": "**Dehumanized +4** up front, then every body implant in that body costs no more Dehumanized"
     },
     "nocturnForbiddenImplants": { "value": ["synthetic-circulation-and-lungs", "extra-heart", "bio-dynamo"], "src": "implants.md:7", "match": "(synthetic circulation, extra hearts, bio-dynamo)" },
     "symphVoiceImplants": { "value": ["black-mamba-gland"], "src": "implants.md:10", "match": "(the Black Mamba gland) ruins the singing voice" },
-    "mechadendritesAtOnce": { "value": 1, "src": "implants.md:51", "match": "one at a time" },
+    "mechadendritesAtOnce": { "value": 1, "src": "implants.md:52", "match": "plugs in one at a time" },
+    "conversionForbidden": { "value": ["ab"], "src": "implants.md:71", "match": "Artificial Beings can't take a full conversion" },
     "brainStemLink": {
       "value": { "initiative": 1, "initiativeAt5": 2, "smart": "half", "smartAt8": "full", "grapple": "full" },
       "src": "pilots.md:81", "match": "| Brain-stem link | 10 (fitting) | +2 | +1 initiative; Smart weapons add half Reflex."
     },
     "cascadeTorpedoCost": { "value": 10, "src": "building.md:148", "match": "Reverse cascade torpedo (special torpedo, 10 each, only with the backstory unlock" },
-    "laserHeatEstimatePips": { "value": 2, "src": "site/ENGINE.md:179", "match": "lasers at their WEP pips (2 when none are assigned)" }
+    "laserHeatEstimatePips": { "value": 2, "src": "site/ENGINE.md:180", "match": "lasers at their WEP pips (2 when none are assigned)" }
   },
 
   "species": {
-    "ab": { "implantDehum": 0, "src": "origins.md:25", "match": "Their implants add no Dehumanized at all" },
-    "tyrell": { "feature": { "name": "Built in service", "text": "Starts with one C-grade energy melee weapon of choice: force blade, power hammer or stiletto." }, "src": "origins.md:23", "match": "One C-grade energy melee weapon of choice" },
-    "kayarian": { "feature": { "name": "Echobone", "text": "Starts with an Echobone reactor: Light frames only, C grade only, quiet core." }, "src": "origins.md:27", "match": "Echobone reactor (Light frames only, C grade only" }
+    "ab": { "implantDehum": 0, "src": "origins.md:26", "match": "Their implants add no Dehumanized at all" },
+    "tyrell": { "feature": { "name": "Built in service", "text": "Starts with one C-grade energy melee weapon of choice: force blade, power hammer or stiletto." }, "src": "origins.md:24", "match": "One C-grade energy melee weapon of choice" },
+    "kayarian": { "feature": { "name": "Echobone", "text": "Starts with an Echobone reactor: Light frames only, C grade only, quiet core." }, "src": "origins.md:28", "match": "Echobone reactor (Light frames only, C grade only" }
   },
 
   "parts": {
@@ -95,12 +96,12 @@
     "stolen": {
       "value": { "id": "stolen", "name": "Built-in reinforced", "effect": "Stole a Frame: armor +1, no move or space penalty", "cost": 0,
         "armor": 1, "move": 0, "space": 0, "vs": {}, "pathOnly": true, "frame": "light" },
-      "src": "origins.md:62", "match": "A Light frame with a Reinforced bulkhead built in"
+      "src": "origins.md:63", "match": "A Light frame with a Reinforced bulkhead built in"
     }
   },
 
   "pathParts": {
-    "r3c6": { "value": [ { "special": "stolen-frame", "label": "Light frame (armor +1)" } ], "src": "origins.md:62", "match": "A Light frame with a Reinforced bulkhead built in" },
-    "r4c5": { "value": [ { "special": "reactor-by-frame", "grade": "B", "label": "B-grade reactor" } ], "src": "origins.md:72", "match": "Salvaged B-grade reactor of your frame's size" }
+    "r3c6": { "value": [ { "special": "stolen-frame", "label": "Light frame (armor +1)" } ], "src": "origins.md:63", "match": "A Light frame with a Reinforced bulkhead built in" },
+    "r4c5": { "value": [ { "special": "reactor-by-frame", "grade": "B", "label": "B-grade reactor" } ], "src": "origins.md:73", "match": "Salvaged B-grade reactor of your frame's size" }
   }
 }

@@ -10,11 +10,12 @@ const AREA = {
   path: ['SPECIES_MISSING', 'SPECIES_UNKNOWN', 'PATH_INCOMPLETE', 'PATH_GAP', 'PATH_ILLEGAL', 'PATH_COLUMN_UNKNOWN'],
   stats: ['DOT_INVALID', 'STAT_OVER_CREATION', 'STAT_OVER_MAX'],
   pilot: ['SPECIALTY_MISSING', 'SPECIALTY_INVALID', 'MOVE_CAPPED'],
-  parts: ['SOLD_UNKNOWN', 'SOLD_NOT_SELLABLE', 'SOLD_NEEDS_FRAME', 'SOLD_NEEDS_CHOICE', 'SOLD_OVER'],
+  parts: ['SOLD_UNKNOWN', 'SOLD_NOT_SELLABLE', 'SOLD_HEIRLOOM', 'SOLD_NEEDS_FRAME', 'SOLD_NEEDS_CHOICE', 'SOLD_OVER'],
   traits: ['HATRED_TARGET_MISSING', 'GIVE_UP_INVALID', 'GIVE_UP_TWICE', 'GIVE_UP_LAPSED', 'GENERIC_LIMIT'],
   level: ['LEVEL_OVER_MAX', 'LEVEL_XP_SHORT', 'LEVEL_TRAIT_INVALID', 'LEVEL_TRAIT_MISSING', 'LEVEL_LIST_EMPTY', 'LEVEL_STAT_MISSING', 'UNIQUE_DUPLICATE'],
-  will: ['BURN_OVER', 'WILLPOWER_SPENT_OVER', 'CONVERSION_BURN'],
-  implants: ['IMPLANT_UNKNOWN', 'IMPLANT_FORBIDDEN', 'IMPLANT_NO_VOICE', 'IMPLANT_NEEDS_PORT', 'MECHADENDRITE_LIMIT', 'CONVERSION_BURN', 'IMPLANT_DUPLICATE'],
+  will: ['BURN_OVER', 'WILLPOWER_SPENT_OVER', 'CONVERSION_BURN_OVER'],
+  implants: ['IMPLANT_UNKNOWN', 'IMPLANT_FORBIDDEN', 'IMPLANT_NO_VOICE', 'IMPLANT_NEEDS_PORT', 'MECHADENDRITE_SPARE', 'MECHADENDRITE_NOT_OWNED',
+    'CONVERSION_BURNED', 'CONVERSION_BURN_OVER', 'CONVERSION_NOT_AB', 'IMPLANT_DUPLICATE'],
   gear: ['GEAR_UNKNOWN', 'GEAR_WEAPONS_OVER', 'GEAR_ITEMS_OVER', 'ARMOR_UNKNOWN', 'INSTRUMENT_NOT_SYMPH', 'INSTRUMENT_NO_VOICE', 'VIALS_NOT_NOCTURN', 'CREDITS_NEGATIVE']
 };
 
@@ -60,8 +61,10 @@ export function setSub(p, subKey, v) {
   else p.choices = { ...(p.choices || {}), [subKey]: v };
 }
 
-// Drop sales, give-ups and choices that point at picks no longer on the path (after a rewind or a species change).
+// Drop sales, give-ups and choices that point at picks no longer on the path (after a rewind or a species change),
+// and a plugged-in mechadendrite the pilot no longer owns.
 export function prunePilot(data, p) {
+  if (p.plugged != null && !(p.implants || []).some(x => (typeof x === 'string' ? x : x.id) === p.plugged)) p.plugged = null;
   const onPath = key => {
     const m = /^r(\d)c(\d)/.exec(key);
     if (!m) return true;

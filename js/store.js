@@ -1,6 +1,6 @@
 // Saving builds: the roster (several named builds in localStorage), JSON files, and share links in the URL hash.
 // Browser only (localStorage, CompressionStream, Blob). The rules checks on import are the engine's sanitizeBuild.
-import { BUILD_FORMAT, defaultPilot, defaultMech } from './engine/index.js';
+import { BUILD_FORMAT, BUILD_VERSION, defaultPilot, defaultMech } from './engine/index.js';
 
 const ROSTER_KEY = 'mech-ttrpg-roster-v1';
 
@@ -72,7 +72,7 @@ export const sameBuild = (a, b) => JSON.stringify(sortKeys(compactBuild(a))) ===
 // ---- Compact form: drop fields that equal the defaults (shorter links and files stay readable)
 
 export function compactBuild(build) {
-  const out = { v: 1 };
+  const out = { v: BUILD_VERSION };
   const dp = defaultPilot(), dm = defaultMech();
   const strip = (obj, def) => {
     const o = {};
@@ -109,7 +109,7 @@ export function expandBuild(c) {
   const mech = { ...defaultMech(), ...(c.m || {}) };
   mech.parts = (mech.parts || []).map((x, i) => ({ uid: i + 1, grade: 'C', ...x }));
   if (!c.m?.nextUid) mech.nextUid = mech.parts.length + 1;
-  return { version: 1, pilot: { ...defaultPilot(), ...(c.p || {}) }, mech, customNames: c.n || {} };
+  return { version: Number.isInteger(c.v) ? c.v : 1, pilot: { ...defaultPilot(), ...(c.p || {}) }, mech, customNames: c.n || {} };
 }
 
 // ---- Share links: #b=z<base64url of deflate-raw JSON>, or #b=j<base64url JSON> where CompressionStream is missing
@@ -163,7 +163,7 @@ export function shareCodeInUrl() {
 // ---- Files
 
 export function exportFile(build, rulesVersion) {
-  const wrapper = { format: BUILD_FORMAT, version: 1, rules: rulesVersion, exported: new Date().toISOString(), name: entryName(build), build };
+  const wrapper = { format: BUILD_FORMAT, version: BUILD_VERSION, rules: rulesVersion, exported: new Date().toISOString(), name: entryName(build), build };
   const slugName = entryName(build).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'build';
   const blob = new Blob([JSON.stringify(wrapper, null, 1) + '\n'], { type: 'application/json' });
   const a = document.createElement('a');

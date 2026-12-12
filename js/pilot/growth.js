@@ -23,8 +23,8 @@ export function willCard(ctx) {
       h('span', null, led(true, 'green'), ' ready'), h('span', null, led(true, 'amber'), ' spent'), h('span', null, led(true, 'red'), ' burned'))));
 
   const burnW = ctx.what(p => { p.burned = (p.burned || 0) + 1; });
-  const conv = (pilot.implants || []).some(x => (typeof x === 'string' ? x : x.id) === 'full-conversion');
-  const unburnW = W.burned > 0 ? ctx.what(p => { p.burned = Math.max(0, (p.burned || 0) - 1); }) : null;
+  const conv = W.burnedConversion > 0;
+  const unburnW = W.burnedOther > 0 ? ctx.what(p => { p.burned = Math.max(0, (p.burned || 0) - 1); }) : null;
   card.append(h('div', { class: 'ctl-grid' },
     h('span', { class: 'ctl-label' }, 'Spent'),
     drumStepper({
@@ -35,13 +35,13 @@ export function willCard(ctx) {
     h('span', { class: 'ctl-note' }, `${W.spends === 2 ? 'Two spends per fight, the first free' : 'One spend per fight'}; outside fights once per scene.${W.allyReroll ? ' The reroll can go to an ally.' : ''}`),
     h('span', { class: 'ctl-label' }, 'Burned'),
     drumStepper({
-      value: W.burned, max: W.stat, label: 'Willpower burned', digits: 1, tone: 'red',
+      value: W.burnedOther, max: Math.max(0, W.stat - W.burnedConversion), label: 'Willpower burned (besides the conversion)', digits: 1, tone: 'red',
       upTitle: burnW.errors.length ? reasons(burnW) : `Burn 1 to survive: max HP ${signedNum(burnW.delta.hp)}, Dehumanized ${signedNum(burnW.delta.dehum)}.`,
       downTitle: unburnW?.warns.length ? reasons(unburnW) : 'Take back a burn (a correction, not a rule).',
       onChange: v => ctx.set(p => { p.burned = Math.max(0, v); })
     }),
     h('span', { class: 'ctl-note' }, W.stat === 0 ? 'No Willpower to burn.'
-      : `Next burn: max HP ${signedNum(burnW.delta.hp)}, Dehumanized ${signedNum(burnW.delta.dehum)}.${conv ? ' One point went to the full conversion.' : ''}${t.traits.some(x => x.id === 'fortune') ? ' Fortune: roll d10, 1–4 keeps the point.' : ''}`)
+      : `Next burn: max HP ${signedNum(burnW.delta.hp)}, Dehumanized ${signedNum(burnW.delta.dehum)}.${conv ? ` The full conversion burns ${W.burnedConversion} more on top (counted here: ${W.burned} burned in all).` : ''}${t.traits.some(x => x.id === 'fortune') ? ' Fortune: roll d10, 1–4 keeps the point.' : ''}`)
   ));
 
   // Dehumanized and marks

@@ -1402,6 +1402,7 @@ def extract_implants(im, pilots, ov):
         'nocturnForbidden': R['nocturnForbiddenImplants']['value'],
         'symphVoice': R['symphVoiceImplants']['value'],
         'mechadendritesAtOnce': R['mechadendritesAtOnce']['value'],
+        'conversionForbidden': R['conversionForbidden']['value'],
     }
 
 

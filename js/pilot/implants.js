@@ -11,7 +11,7 @@ const idOf = x => (typeof x === 'string' ? x : x.id);
 const GROUPS = [
   { kind: 'prosthetic', title: 'Prosthetics', note: 'Restore a lost part. No Dehumanized.' },
   { kind: 'body', title: 'Enhanced implants', note: 'Dehumanized 0 for small parts, 1 for a limb or a body system, 2 for the skeleton.' },
-  { kind: 'mechadendrite', title: 'Mechadendrites', note: 'Need a port. They plug in: no surgery, no fee. One at a time.' },
+  { kind: 'mechadendrite', title: 'Mechadendrites', note: 'Need a port. They plug in: no surgery, no fee. Own several, one plugged in at a time; swap them outside a fight.' },
   { kind: 'brain', title: 'Brain implants', note: 'Still cost their Dehumanized after a full conversion.' }
 ];
 
@@ -37,31 +37,37 @@ export function implantsPanel(ctx) {
 
   const cd = data.implantRules.fullConversion;
   const convW = ctx.what(p => toggleConversion(p, !conv));
+  const convLocked = !conv && convW.errors.length > 0;
   const convBox = h('div', { class: 'conv-box' },
-    toggleSwitch({ on: conv, label: cd.name, ledColor: 'red', title: reasons(convW), onToggle: v => ctx.set(p => toggleConversion(p, v)) }),
-    h('span', { class: 'ctl-note' }, `Brain and spine into a new body. Dehumanized +${cd.dehum}, fee ${cd.fitting}, burns ${cd.burn} Willpower. Body implants then add no Dehumanized; fitted with it they cost half.`));
+    toggleSwitch({ on: conv, label: cd.name, ledColor: 'red', disabled: convLocked, title: convLocked ? reasons(convW) : reasons(convW) || `Burns ${cd.burn} Willpower on top of any earlier burns.`, onToggle: v => ctx.set(p => toggleConversion(p, v)) }),
+    h('span', { class: 'ctl-note' }, `Brain and spine into a new body. Dehumanized +${cd.dehum}, fee ${cd.fitting}, always burns ${cd.burn} Willpower on top of earlier burns. Body implants then add no Dehumanized; fitted with it they cost half.`));
   convBox.addEventListener('mouseenter', () => preview(convW.after.dehum));
   convBox.addEventListener('mouseleave', () => preview(null));
 
-  const pkgs = h('div', { class: 'pkg-keys' }, IMPLANT_PACKAGES.map(pkg => {
-    const w = ctx.what(p => applyPackage(data, p, pkg.id));
-    const nothing = w.pilot.implants.length === (pilot.implants || []).length;
+  // One key per package; The Priest gets one key per mechadendrite it can include (the player's choice).
+  const pkgKey = (pkg, choice) => {
+    const w = ctx.what(p => applyPackage(data, p, pkg.id, choice));
+    const nothing = w.pilot.implants.length === (pilot.implants || []).length && w.after.mechadendrites?.plugged === t.mechadendrites?.plugged;
+    const label = choice ? data.implant[choice]?.name || choice : null;
     const btn = h('button', {
       type: 'button', class: 'push small pkg', disabled: w.errors.length || nothing ? true : null,
-      title: nothing ? 'Already fitted.' : (w.errors.length ? reasons(w) : `Adds the missing implants: fee ${signedNum(w.delta.implants)} cr, Dehumanized ${signedNum(w.delta.dehum)}.`),
-      onclick: () => ctx.set(p => applyPackage(data, p, pkg.id))
-    }, `Fit ${pkg.name}`, h('small', null, nothing ? 'fitted' : `${signedNum(w.delta.implants)} cr`));
+      title: nothing ? 'Already fitted.' : (w.errors.length ? reasons(w) : `Adds the missing implants${label ? ` with the ${label.toLowerCase()} mechadendrite (free)` : ''}: fee ${signedNum(w.delta.implants)} cr, Dehumanized ${signedNum(w.delta.dehum)}.`),
+      onclick: () => ctx.set(p => applyPackage(data, p, pkg.id, choice))
+    }, choice ? label : `Fit ${pkg.name}`, h('small', null, nothing ? 'fitted' : `${signedNum(w.delta.implants)} cr`));
     btn.addEventListener('mouseenter', () => preview(w.after.dehum));
     btn.addEventListener('mouseleave', () => preview(null));
     return btn;
-  }));
+  };
+  const pkgs = h('div', { class: 'pkg-keys' }, IMPLANT_PACKAGES.map(pkg => (pkg.choice
+    ? h('span', { class: 'pkg-choice', title: `${pkg.name}: pick its ${pkg.choice.label}` }, h('span', { class: 'ctl-label' }, `Fit ${pkg.name} with`), pkg.choice.options.map(c => pkgKey(pkg, c)))
+    : pkgKey(pkg, null))));
 
   card.append(h('div', { class: 'imp-head' },
     h('div', { class: 'imp-head-l' },
       t.species && SPECIES_NOTE[t.species.id] ? h('p', { class: 'species-plate' }, led(true, 'amber'), ' ', SPECIES_NOTE[t.species.id]) : h('p', { class: 'species-plate' }, led(false), ' The parts are free; the fitting is surgery and costs credits.'),
       convBox,
       h('div', { class: 'pkg-row' }, h('span', { class: 'ctl-label' }, 'Packages'), pkgs,
-        (pilot.implants || []).length ? h('button', { type: 'button', class: 'push red small', title: 'Remove every implant. A conversion burn stays burned (change it in the Willpower panel).', onclick: () => ctx.set(p => { p.implants = []; }) }, 'Remove all') : null)),
+        (pilot.implants || []).length ? h('button', { type: 'button', class: 'push red small', title: 'Remove every implant (the conversion\'s Willpower burn goes with it).', onclick: () => ctx.set(p => { p.implants = []; p.plugged = null; }) }, 'Remove all') : null)),
     h('div', { class: 'imp-meters' },
       h('div', { class: 'meter' }, h('span', { class: 'ctl-label' }, 'Fees'), drumCounter(t.spend.implants, { digits: 3, unit: 'cr' })),
       h('div', { class: 'meter dh' },
@@ -80,17 +86,19 @@ export function implantsPanel(ctx) {
   return card;
 }
 
+// The conversion's Willpower burn is counted by the engine (always 1, on top of other burns).
 function toggleConversion(p, on) {
   p.implants = [...(p.implants || [])];
   const has = p.implants.some(x => idOf(x) === 'full-conversion');
-  if (on && !has) { p.implants.unshift('full-conversion'); p.burned = (p.burned || 0) + 1; }
-  if (!on && has) { p.implants = p.implants.filter(x => idOf(x) !== 'full-conversion'); p.burned = Math.max(0, (p.burned || 0) - 1); }
+  if (on && !has) p.implants.unshift('full-conversion');
+  if (!on && has) p.implants = p.implants.filter(x => idOf(x) !== 'full-conversion');
 }
 
 function removeOne(p, id) {
   p.implants = [...(p.implants || [])];
   const i = p.implants.map(idOf).lastIndexOf(id);
   if (i >= 0) p.implants.splice(i, 1);
+  if (p.plugged === id && !p.implants.some(x => idOf(x) === id)) p.plugged = null;
 }
 
 function implantCard(ctx, def, n, conv, preview) {
@@ -132,6 +140,15 @@ function implantCard(ctx, def, n, conv, preview) {
       onClick: () => ctx.set(p => { if (n) removeOne(p, def.id); else p.implants = [...(p.implants || []), def.id]; })
     }));
   }
+  // Mechadendrites: several may be owned, one is plugged in (swap outside a fight).
+  if (def.kind === 'mechadendrite' && n) {
+    const isPlugged = t.mechadendrites?.plugged === def.id;
+    foot.append(ledKey({
+      on: isPlugged, label: isPlugged ? 'Plugged in' : 'Plug in', disabled: isPlugged,
+      title: isPlugged ? 'This one is plugged in. Plug in another to swap (outside a fight).' : 'Swap: plug this one in instead (outside a fight). The other stays as a spare.',
+      onClick: () => ctx.set(p => { p.plugged = def.id; })
+    }));
+  }
   if (conv && def.kind === 'body' && n) {
     const entries = (pilot.implants || []).filter(x => idOf(x) === def.id);
     const withConv = entries.every(x => typeof x === 'string' || x.conversion !== false);
@@ -140,7 +157,7 @@ function implantCard(ctx, def, n, conv, preview) {
       onToggle: v => ctx.set(p => { p.implants = p.implants.map(x => (idOf(x) === def.id ? (v ? def.id : { id: def.id, conversion: false }) : x)); })
     }));
   }
-  const shown = n ? [] : [...add.errors, ...add.warns.filter(i => i.code !== 'CONVERSION_BURN')];
+  const shown = n ? [] : [...add.errors, ...add.warns];
   for (const iss of shown.slice(0, 2)) foot.append(issueBadge(iss));
   cardEl.append(foot);
 

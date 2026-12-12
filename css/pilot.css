@@ -572,7 +572,8 @@
   background: repeating-linear-gradient(-45deg, rgba(255,38,38,.08) 0 10px, transparent 10px 20px), #070707; }
 .conv-box .toggle { flex: none; }
 .pkg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.pkg-keys { display: flex; gap: 8px; }
+.pkg-keys { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pkg-choice { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .push.pkg small { margin-left: 2px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0; text-transform: none; color: #ffcc66; }
 .imp-meters { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
 .meter { display: flex; flex-direction: column; gap: 5px; }

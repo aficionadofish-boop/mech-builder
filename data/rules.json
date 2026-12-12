@@ -175,6 +175,9 @@
   "black-mamba-gland"
  ],
  "mechadendritesAtOnce": 1,
+ "conversionForbidden": [
+  "ab"
+ ],
  "brainStemLink": {
   "initiative": 1,
   "initiativeAt5": 2,

@@ -1,9 +1,11 @@
 // One state object for the whole site, saved to localStorage.
+import { BUILD_VERSION, migratePilot } from './engine/build.js';
+
 const KEY = 'mech-ttrpg-builder-v1';
 
 export function defaultState() {
   return {
-    version: 1,
+    version: BUILD_VERSION,
     view: 'pilot',                 // pilot | mech | sheet
     rosterId: null,                // roster entry this build was last saved to or loaded from (js/store.js)
     nameMode: 'standard',          // standard | german | custom
@@ -60,7 +62,12 @@ const listeners = new Set();
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return merge(defaultState(), JSON.parse(raw));
+    if (raw) {
+      const saved = JSON.parse(raw);
+      migratePilot(saved.pilot, saved.version);   // older saves: see engine/build.js
+      saved.version = BUILD_VERSION;
+      return merge(defaultState(), saved);
+    }
   } catch (e) { /* ignore broken saves */ }
   return defaultState();
 }
@@ -101,7 +108,7 @@ export function subscribe(fn) { listeners.add(fn); return () => listeners.delete
 
 // The build object (ENGINE.md) of the current state: pilot, mech and custom weapon names.
 export function buildOf(st = state) {
-  return { version: 1, pilot: structuredClone(st.pilot), mech: structuredClone(st.mech), customNames: structuredClone(st.customNames || {}) };
+  return { version: BUILD_VERSION, pilot: structuredClone(st.pilot), mech: structuredClone(st.mech), customNames: structuredClone(st.customNames || {}) };
 }
 
 // Replace the build (pilot, mech, names) and keep the screen, weapon-name mode and catalogue settings.

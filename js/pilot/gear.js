@@ -105,7 +105,7 @@ export function gearCard(ctx) {
     extras.append(h('div', { class: 'extra-line' },
       h('span', { class: 'ctl-label' }, 'Blood vials'),
       drumStepper({ value: pilot.vials || 0, max: 99, label: 'Blood vials', digits: 2, upDisabled: !!w.errors.length, upTitle: reasons(w) || `${cost} credits each.`, onChange: v => ctx.set(p => { p.vials = Math.max(0, v); }) }),
-      h('span', { class: 'ctl-note' }, `${cost} cr each, ${t.spend.vials} cr spent. Drinking one is free, even in the cockpit: heals 2 HP; the first in a fight also gives +1 Reflex.`)));
+      h('span', { class: 'ctl-note' }, `${cost} cr each, ${t.spend.vials} cr spent. Drinking one is free, even in the cockpit: heals 2 HP; the first in a fight also gives +1 Reflex. Vials take no carry slots.`)));
   }
   if (extras.childElementCount) card.append(extras);
 

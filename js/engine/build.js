@@ -3,8 +3,23 @@
 import { derivePilot, defaultPilot } from './pilot.js';
 import { deriveMech, defaultMech } from './mech.js';
 
+// Build format version. 2 (v0.49c): `pilot.burned` no longer holds the full conversion's burn; the engine adds it.
+export const BUILD_VERSION = 2;
+
 export function defaultBuild() {
-  return { version: 1, pilot: defaultPilot(), mech: defaultMech(), customNames: {} };
+  return { version: BUILD_VERSION, pilot: defaultPilot(), mech: defaultMech(), customNames: {} };
+}
+
+// Brings an older pilot up to the current format (mutates it). Version 1 counted the conversion's burn inside
+// `burned`; from version 2 the engine adds it, so it comes off here. Returns a text line when something changed.
+export function migratePilot(pilot, version) {
+  if (!pilot || (version ?? 1) >= 2) return null;
+  const conv = (pilot.implants || []).some(x => (typeof x === 'string' ? x : x?.id) === 'full-conversion');
+  if (conv && Number.isInteger(pilot.burned) && pilot.burned > 0) {
+    pilot.burned -= 1;
+    return 'Older build: the full conversion\'s Willpower burn is now counted on its own (burned −1, the total is the same).';
+  }
+  return null;
 }
 
 export function deriveBuild(data, build) {
@@ -55,6 +70,7 @@ export function sanitizeBuild(data, raw) {
   if (!isObj(b.pilot) && !isObj(b.mech)) return fatal('Neither a pilot nor a mech in the file.');
   const def = defaultBuild();
   const pilot = { ...def.pilot, ...(isObj(b.pilot) ? structuredClone(b.pilot) : {}) };
+  const version = Number.isInteger(b.version) ? b.version : Number.isInteger(raw.version) ? raw.version : 1;
   const mech = { ...def.mech, ...(isObj(b.mech) ? structuredClone(b.mech) : {}) };
 
   // Pilot
@@ -85,6 +101,7 @@ export function sanitizeBuild(data, raw) {
   if (!data.armor[pilot.armor]) { fixed(`Unknown pilot armor "${pilot.armor}": set to medium.`); pilot.armor = 'medium'; }
   for (const k of ['dots', 'choices', 'hatred', 'giveUp']) if (!isObj(pilot[k])) { if (pilot[k] != null) fixed(`Pilot ${k} was not a list of choices: cleared.`); pilot[k] = {}; }
   for (const k of ['xp', 'vials', 'marks', 'burned', 'spent']) if (!nonNegInt(pilot[k])) { if (pilot[k] != null) fixed(`Pilot ${k} "${pilot[k]}" is not a whole number: set to 0.`); pilot[k] = 0; }
+  if (pilot.plugged != null && typeof pilot.plugged !== 'string') { fixed('Plugged-in mechadendrite unreadable: cleared.'); pilot.plugged = null; }
   if (!Array.isArray(pilot.levelUps)) pilot.levelUps = [];
   if (!Array.isArray(pilot.sold)) pilot.sold = [];
   if (!Array.isArray(pilot.implants)) pilot.implants = [];
@@ -94,6 +111,8 @@ export function sanitizeBuild(data, raw) {
     fixed(`Unknown implant "${id}": dropped.`);
     return false;
   });
+  const migrated = migratePilot(pilot, version);
+  if (migrated) fixed(migrated);
   if (!isObj(pilot.gear)) pilot.gear = { weapons: [], items: [] };
   for (const k of ['weapons', 'items']) {
     const list = Array.isArray(pilot.gear[k]) ? pilot.gear[k] : [];
@@ -129,7 +148,7 @@ export function sanitizeBuild(data, raw) {
       else fixed(`Custom name for "${k}" dropped.`);
     }
   }
-  const build = { version: 1, pilot, mech, customNames };
+  const build = { version: BUILD_VERSION, pilot, mech, customNames };
 
   let report = null;
   try {

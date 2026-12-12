@@ -5,5 +5,5 @@ export { partStats, listPrice, gradesFor, isWeapon, weaponIntegrity, SIZE_INDEX 
 export { weaponName, weaponNames, NAME_MODES } from './names.js';
 export { derivePilot, defaultPilot, pathLegality, legalColumns, nextRow, withPick, cellOf, halfReflex, STAT_IDS, PATH_ROWS } from './pilot.js';
 export { deriveMech, defaultMech, checkAdd, pickSlot, mountKind, FRAME_NAMES } from './mech.js';
-export { deriveBuild, defaultBuild, sanitizeBuild, BUILD_FORMAT } from './build.js';
+export { deriveBuild, defaultBuild, sanitizeBuild, migratePilot, BUILD_FORMAT, BUILD_VERSION } from './build.js';
 export { issue, hasErrors, ISSUE_CODES } from './issues.js';
