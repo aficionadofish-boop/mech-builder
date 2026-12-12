@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" data-species="symph">
+  <!-- Human (Symph): a pilot holding a summoned lyre against the hip; floating notes above. -->
+  <style>[data-species="symph"] .fig{fill:#0a1224} [data-species="symph"] .glow{fill:#c9b6ff} [data-species="symph"] .glowline{fill:none;stroke:#c9b6ff;stroke-linecap:round;stroke-linejoin:round}</style>
+  <defs>
+    <radialGradient id="symph-halo">
+      <stop offset="0" stop-color="#c9b6ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#c9b6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- soft magical glow behind the instrument -->
+  <ellipse cx="156" cy="160" rx="46" ry="62" fill="url(#symph-halo)"/>
+  <g class="fig">
+    <circle cx="96" cy="48" r="20"/>
+    <path d="M86 64 L106 64 L108 80 L84 80 Z"/>
+    <path d="M60 84 Q96 72 132 84 L138 128 L146 230 L52 230 L56 128 Z"/>
+    <path d="M60 86 L44 100 L38 168 L48 232 L60 230 L56 170 L64 120 Z"/>
+    <!-- right arm down to the lyre's base -->
+    <path d="M132 86 L148 96 L158 150 L156 204 L144 204 L144 152 L136 118 Z"/>
+    <path d="M68 226 L94 226 L92 310 L90 398 L68 404 L70 310 Z"/>
+    <path d="M100 226 L128 226 L124 310 L126 404 L104 398 L102 310 Z"/>
+    <path d="M62 396 L92 394 L94 410 L56 410 Z"/>
+    <path d="M102 394 L132 396 L138 410 L100 410 Z"/>
+  </g>
+  <!-- the lyre: sound box, two curved arms, crossbar with pegs, six strings -->
+  <g transform="translate(160 158) rotate(-10)">
+    <path class="glow" d="M-20 34 Q0 52 20 34 L17 22 L-17 22 Z" opacity=".45"/>
+    <path class="glowline" stroke-width="2.4" d="M-20 34 Q0 52 20 34 L17 22 L-17 22 Z"/>
+    <path class="glowline" stroke-width="3.2" d="M-16 24 C-34 4 -32 -26 -16 -40 C-8 -47 -12 -56 -21 -58"/>
+    <path class="glowline" stroke-width="3.2" d="M16 24 C34 4 32 -26 16 -40 C8 -47 12 -56 21 -58"/>
+    <path class="glowline" stroke-width="2.6" d="M-24 -38 Q0 -45 24 -38"/>
+    <g class="glowline" stroke-width="1" opacity=".95">
+      <path d="M-10 24 L-10 -40"/><path d="M-6 24 L-6 -41"/><path d="M-2 24 L-2 -41.5"/>
+      <path d="M2 24 L2 -41.5"/><path d="M6 24 L6 -41"/><path d="M10 24 L10 -40"/>
+    </g>
+    <g class="glow">
+      <circle cx="-10" cy="-43" r="1.9"/><circle cx="-6" cy="-44" r="1.9"/><circle cx="-2" cy="-44.5" r="1.9"/>
+      <circle cx="2" cy="-44.5" r="1.9"/><circle cx="6" cy="-44" r="1.9"/><circle cx="10" cy="-43" r="1.9"/>
+      <circle cx="-21" cy="-58" r="2.6"/><circle cx="21" cy="-58" r="2.6"/>
+    </g>
+  </g>
+  <!-- eyes -->
+  <circle class="glow" cx="89" cy="47" r="2" opacity=".85"/><circle class="glow" cx="103" cy="47" r="2" opacity=".85"/>
+  <!-- floating notes -->
+  <g class="glow" opacity=".9">
+    <ellipse cx="138" cy="74" rx="5.5" ry="4.2" transform="rotate(-20 138 74)"/><rect x="142" y="50" width="2" height="24"/>
+    <ellipse cx="182" cy="60" rx="5" ry="3.8" transform="rotate(-20 182 60)"/><rect x="186" y="36" width="2" height="24"/>
+    <path d="M144 50 Q152 52 156 60 L154 61 Q150 56 144 55 Z"/>
+  </g>
+</svg>

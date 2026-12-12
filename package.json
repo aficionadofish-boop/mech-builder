@@ -1,0 +1,10 @@
+{
+  "name": "mech-ttrpg-builder",
+  "private": true,
+  "type": "module",
+  "description": "Pilot and mech builder for the mech TTRPG. Static site, no build step. package.json only marks the .js files as ES modules for the Node tests.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "extract": "python tools/extract.py"
+  }
+}

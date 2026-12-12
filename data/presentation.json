@@ -1,0 +1,91 @@
+{
+  "_note": "Hand-written presentation data for the site: ids, short labels, art, colours, blurbs. No rules numbers here (those come from the rules files through tools/extract.py). The extractor merges these into the generated files.",
+
+  "partIds": {
+    "Reactor S": "reactor-s", "Reactor M": "reactor-m", "Reactor L": "reactor-l", "Echobone reactor": "echobone",
+    "Power distributor": "distributor", "Sensors": "sensors",
+    "Life support S": "life-s", "Life support M": "life-m", "Life support L": "life-l",
+    "Shield generator M": "shield-m", "Shield generator L": "shield-l",
+    "Structural reinforcement (frame)": "frame-reinf", "Structural reinforcement (module)": "module-reinf",
+    "Weapon stabilizer": "stabilizer", "Heat sink": "heat-sink", "Targeting computer": "targeting",
+    "Ammo reserve S": "ammo-s", "Ammo reserve M": "ammo-m", "Tempo cockpit": "tempo",
+    "Rotary cannon": "rotary", "Autocannon": "autocannon", "Mass driver": "mass-driver", "Railgun": "railgun",
+    "Experimental railgun": "xrail", "Laser S": "laser-s", "Laser M": "laser-m", "Laser L": "laser-l",
+    "Melta": "melta", "Missile rack": "missile-rack", "Torpedo tube": "torpedo", "Punt gun": "punt-gun",
+    "Fragment cannon": "fragment", "Beacon rifle": "beacon",
+    "Captive bolt gun": "bolt-gun", "Monoblade": "monoblade", "Force blade": "force-blade", "Grapple claws": "claws",
+    "Power hammer": "hammer", "Stiletto": "stiletto",
+    "Amp S": "amp-s", "Amp M": "amp-m", "Amp L": "amp-l"
+  },
+
+  "partGroups": {
+    "reactor-s": "reactor", "reactor-m": "reactor", "reactor-l": "reactor", "echobone": "reactor",
+    "distributor": "distributor", "sensors": "sensors", "life-s": "life", "life-m": "life", "life-l": "life",
+    "shield-m": "shield", "shield-l": "shield", "frame-reinf": "frame-reinf", "module-reinf": "module-reinf",
+    "stabilizer": "stabilizer", "heat-sink": "heat-sink", "targeting": "targeting", "ammo-s": "ammo", "ammo-m": "ammo", "tempo": "tempo"
+  },
+
+  "partShort": {
+    "reactor-s": "RCT S", "reactor-m": "RCT M", "reactor-l": "RCT L", "echobone": "ECHO", "distributor": "DIST", "sensors": "SNS",
+    "life-s": "LS", "life-m": "LS M", "life-l": "LS L", "shield-m": "SHD M", "shield-l": "SHD L", "frame-reinf": "STR F", "module-reinf": "STR",
+    "stabilizer": "STAB", "heat-sink": "HS", "targeting": "TGT", "ammo-s": "AMMO", "ammo-m": "AMMO M", "tempo": "TEMPO",
+    "rotary": "RC", "autocannon": "AC", "mass-driver": "MD", "railgun": "RG", "xrail": "XR", "laser-s": "LS-8", "laser-m": "LM-10", "laser-l": "LL-12",
+    "melta": "MT", "missile-rack": "MR", "torpedo": "TT", "punt-gun": "PG", "fragment": "FC", "beacon": "BR",
+    "bolt-gun": "CB", "monoblade": "MB", "force-blade": "FB", "claws": "GC", "hammer": "PH", "stiletto": "ST",
+    "amp-s": "AMP S", "amp-m": "AMP M", "amp-l": "AMP L"
+  },
+
+  "partLabels": { "frame-reinf": "Frame reinf.", "module-reinf": "Module reinf.", "distributor": "Distributor" },
+
+  "categories": [
+    { "id": "core", "name": "Core", "color": "#e8a33d" },
+    { "id": "internal", "name": "Internal", "color": "#3fb8a6" },
+    { "id": "ranged", "name": "Ranged", "color": "#e0564e" },
+    { "id": "melee", "name": "Melee", "color": "#9a82e0" },
+    { "id": "amp", "name": "Amp", "color": "#e46fbd" }
+  ],
+
+  "frames": {
+    "light": { "art": "art/mechs/light.svg", "blurb": "Lean and fast. Small weapons, two gimbal mounts, the best dodge." },
+    "medium": { "art": "art/mechs/medium.svg", "blurb": "Balanced. Weapons up to Medium, sheds the most heat." },
+    "heavy": { "art": "art/mechs/heavy.svg", "blurb": "Broad and slow. Large weapons, four gimbal mounts, the Large shield." }
+  },
+
+  "bulkheadIds": {
+    "Standard issue": "standard", "Lightweight": "lightweight", "Reinforced": "reinforced",
+    "Reflective": "reflective", "Military grade": "military", "Reactive": "reactive"
+  },
+  "bulkheadNames": { "Standard issue (no bulkhead)": "Standard issue" },
+
+  "speciesIds": {
+    "Human": "human", "Human (Symph)": "symph", "Tyrell": "tyrell", "Rekar": "rekar",
+    "Artificial Being": "ab", "Nocturn": "nocturn", "Kayarian": "kayarian"
+  },
+  "species": {
+    "human": { "art": "art/species/human.svg" },
+    "symph": { "art": "art/species/symph.svg", "short": "Symph" },
+    "tyrell": { "art": "art/species/tyrell.svg" },
+    "rekar": { "art": "art/species/rekar.svg" },
+    "ab": { "art": "art/species/ab.svg", "short": "Artificial" },
+    "nocturn": { "art": "art/species/nocturn.svg" },
+    "kayarian": { "art": "art/species/kayarian.svg" }
+  },
+
+  "columns": ["Wealthy, connected", "", "", "", "", "Poor, hands-on"],
+
+  "stats": [
+    { "id": "fellowship", "name": "Fellowship", "short": "FEL" },
+    { "id": "reflex", "name": "Reflex", "short": "REF" },
+    { "id": "willpower", "name": "Willpower", "short": "WIL" }
+  ],
+
+  "specialtyIds": {
+    "forest and jungle": "forest", "salvage and repair": "salvage", "duels and honor": "duels", "duels": "duels",
+    "blood arts": "blood"
+  },
+  "specialtyLabels": { "duels": "Duels and honor", "forest": "Forest and jungle", "salvage": "Salvage and repair", "blood": "Blood arts" },
+
+  "traitIds": { "Hatred: (group)": "hatred", "Infamous: (group or person)": "infamous" },
+  "genericChoiceTrait": { "id": "generic", "name": "Generic trait", "from": "choice", "text": "One generic trait of your choice.", "choice": "generic" },
+  "heirloomIds": { "Prismatic shield generator": "prismatic", "Divine captive bolt gun": "divine-bolt" }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" data-species="nocturn">
+  <!-- Nocturn: slender elven noble, pointed ears, high collar, a long coat split at the hem, two legs and boots below. -->
+  <style>[data-species="nocturn"] .fig{fill:#0a1224} [data-species="nocturn"] .glow{fill:#ff6b7d}</style>
+  <g class="fig">
+    <!-- head and ears -->
+    <ellipse cx="100" cy="46" rx="17" ry="21"/>
+    <path d="M84 42 L62 30 L84 52 Z"/>
+    <path d="M116 42 L138 30 L116 52 Z"/>
+    <!-- neck -->
+    <path d="M92 58 L108 58 L109 84 L91 84 Z"/>
+    <!-- high collar -->
+    <path d="M70 62 L100 76 L130 62 L136 94 L64 94 Z"/>
+    <!-- legs and boots, drawn first so the coat overlaps them -->
+    <path d="M80 220 L99 220 L98 300 L96 386 L79 386 L79 300 Z"/>
+    <path d="M101 220 L120 220 L121 300 L120 386 L104 386 L102 300 Z"/>
+    <path d="M78 382 L97 382 L97 404 L98 412 L68 412 L74 400 Z"/>
+    <path d="M103 382 L122 382 L126 400 L132 412 L102 412 L103 404 Z"/>
+    <!-- coat: fitted torso, then two long panels flaring to the hem with a short split at the centre -->
+    <path d="M68 86 Q100 78 132 86 L138 140 L134 214 L66 214 L62 140 Z"/>
+    <path d="M66 206 L101 206 L100 300 L97 352 L50 360 L58 280 Z"/>
+    <path d="M99 206 L134 206 L142 280 L150 360 L103 352 L100 300 Z"/>
+    <!-- dark lining between the panels: no light gap down the middle -->
+    <path d="M95 212 L105 212 L105 354 L95 354 Z"/>
+    <!-- sleeves and hands -->
+    <path d="M68 90 L56 106 L50 196 L58 236 L68 234 L66 196 L74 130 Z"/>
+    <path d="M132 90 L144 106 L150 196 L142 236 L132 234 L134 196 L126 130 Z"/>
+  </g>
+  <circle class="glow" cx="93" cy="44" r="2.4"/><circle class="glow" cx="107" cy="44" r="2.4"/>
+  <rect class="glow" x="96" y="150" width="8" height="18" rx="3" opacity=".75"/>
+</svg>

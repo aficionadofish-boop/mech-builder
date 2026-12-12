@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" data-species="kayarian">
+  <!-- Kayarian: tribal hunter with a hooded fur mantle and a spear. -->
+  <style>[data-species="kayarian"] .fig{fill:#0a1224} [data-species="kayarian"] .glow{fill:#ffd36b}</style>
+  <g class="fig">
+    <rect x="152" y="20" width="6" height="392" rx="2"/>
+    <path d="M155 0 L166 30 L155 40 L144 30 Z"/>
+    <path d="M100 18 Q124 20 126 56 L120 74 L80 74 L74 56 Q76 20 100 18 Z"/>
+    <path d="M78 26 L66 4 L88 22 Z"/>
+    <path d="M122 26 L134 4 L112 22 Z"/>
+    <path d="M50 92 Q60 70 100 70 Q140 70 150 92 L156 132 L132 140 L130 218 L70 218 L68 140 L44 132 Z"/>
+    <path d="M52 112 L40 176 L46 238 L58 238 L60 176 L66 132 Z"/>
+    <path d="M146 112 L160 150 L162 170 L150 176 L140 150 L134 132 Z"/>
+    <path d="M70 214 L98 214 L96 306 L94 398 L70 404 L72 306 Z"/>
+    <path d="M102 214 L130 214 L126 306 L130 404 L106 398 L104 306 Z"/>
+    <path d="M62 396 L96 394 L98 410 L56 410 Z"/>
+    <path d="M104 394 L138 396 L144 410 L102 410 Z"/>
+  </g>
+  <path class="glow" d="M70 120 L130 120 L126 128 L74 128 Z" opacity=".75"/>
+  <circle class="glow" cx="92" cy="50" r="2.4"/><circle class="glow" cx="108" cy="50" r="2.4"/>
+</svg>

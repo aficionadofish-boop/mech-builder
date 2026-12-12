@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" data-species="rekar">
+  <!-- Rekar: big brute bred for war, hunched, small head, heavy arms, tusks. -->
+  <style>[data-species="rekar"] .fig{fill:#0a1224} [data-species="rekar"] .glow{fill:#ffb36b}</style>
+  <g class="fig">
+    <!-- spines along the back and the shoulder plates -->
+    <path d="M80 80 L84 44 L92 78 Z"/><path d="M120 80 L116 44 L108 78 Z"/>
+    <path d="M66 84 L62 50 L76 80 Z"/><path d="M134 84 L138 50 L124 80 Z"/>
+    <path d="M44 94 L30 62 L56 88 Z"/><path d="M156 94 L170 62 L144 88 Z"/>
+    <path d="M30 108 L10 86 L38 102 Z"/><path d="M170 108 L190 86 L162 102 Z"/>
+    <path d="M24 128 L4 116 L26 138 Z"/><path d="M176 128 L196 116 L174 138 Z"/>
+    <path d="M8 214 L0 196 L14 206 Z"/><path d="M192 214 L200 196 L186 206 Z"/>
+    <path d="M6 252 L0 236 L12 246 Z"/><path d="M194 252 L200 236 L188 246 Z"/>
+    <path d="M82 52 Q100 34 118 52 L122 78 L78 78 Z"/>
+    <path d="M76 70 L66 58 L74 76 Z"/>
+    <path d="M124 70 L134 58 L126 76 Z"/>
+    <path d="M24 108 Q40 76 100 74 Q160 76 176 108 L170 150 L150 160 L144 250 L56 250 L50 160 L30 150 Z"/>
+    <path d="M26 112 L6 170 L4 250 L14 290 L44 290 L40 240 L50 168 Z"/>
+    <path d="M174 112 L194 170 L196 250 L186 290 L156 290 L160 240 L150 168 Z"/>
+    <path d="M58 246 L98 246 L94 330 L92 398 L58 404 L62 330 Z"/>
+    <path d="M102 246 L142 246 L138 330 L142 404 L108 398 L106 330 Z"/>
+    <path d="M50 396 L94 394 L96 412 L42 412 Z"/>
+    <path d="M106 394 L150 396 L158 412 L104 412 Z"/>
+  </g>
+  <circle class="glow" cx="92" cy="60" r="2.6"/><circle class="glow" cx="108" cy="60" r="2.6"/>
+</svg>

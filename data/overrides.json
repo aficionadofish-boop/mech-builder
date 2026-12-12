@@ -1,0 +1,106 @@
+{
+  "_note": "Hand-written rules values that live only in prose (not in a Markdown table). tools/extract.py copies each 'value' into data/rules.json (or into the named data file) and checks that 'match' still appears within 3 lines of 'src' (file:line in the rules folder). A failed check means the prose moved or changed: update the entry.",
+
+  "rules": {
+    "prebuiltBudget": { "value": 175, "src": "building.md:5", "match": "175 credits for pre-built mechs" },
+    "baseCredits": { "value": 40, "src": "origins.md:9", "match": "40 base + species" },
+    "saleFraction": { "value": 0.5, "src": "origins.md:12", "match": "sell for half their list price" },
+    "hands": { "value": 2, "src": "building.md:11", "match": "every frame has 2 hands" },
+    "reactorSizeByFrame": { "value": { "light": "S", "medium": "M", "heavy": "L" }, "src": "building.md:24", "match": "Reactor size = frame size (Light S, Medium M, Heavy L)" },
+    "weaponIntegrity": { "value": { "S": 4, "M": 6, "L": 10, "melee": 6, "meleeLarge": 10 }, "src": "building.md:30", "match": "integrity S 4 / M 6 / L 10, melee 6 (the power hammer is Large: 10)" },
+    "repeatableGroups": { "value": ["heat-sink", "ammo", "module-reinf"], "src": "building.md:13", "match": "except heat sinks and ammo reserves. A module takes one module reinforcement" },
+    "coreGroups": { "value": ["reactor", "distributor", "sensors", "life"], "src": "building.md:62", "match": "every mech needs one of each" },
+    "noGradeParts": { "value": ["life-s", "life-m", "life-l"], "src": "building.md:46", "match": "except the frame, the bulkhead and life support" },
+    "engPips": {
+      "value": {
+        "light": { "pipsPerHex": 1, "dodgeAt": 1 },
+        "medium": { "pipsPerHex": 1, "dodgeAt": 2 },
+        "heavy": { "pipsPerHex": 2, "dodgeAt": 4 },
+        "dodgeMax": 1
+      },
+      "src": "rules.md:193", "match": "Light +1 hex per pip, dodge +1 at 1 pip · Medium +1 hex per pip, dodge +1 at 2 pips · Heavy +1 hex per 2 pips, dodge +1 at 4 pips. Dodge max +1"
+    },
+    "shieldThreshold": {
+      "value": { "M": { "base": 0, "pipsPerPoint": 1 }, "L": { "base": 2, "pipsPerPoint": 2 } },
+      "src": "rules.md:78", "match": "Large generator: 2 + 1 per 2 SHD pips (round down) + grade modifier"
+    },
+    "initiativeSize": { "value": { "light": 0, "medium": -1, "heavy": -2 }, "src": "pilots.md:31", "match": "mech size (Light 0, Medium −1, Heavy −2)" },
+    "freeTurns": { "value": { "light": 3, "medium": 2, "heavy": 1 }, "src": "rules.md:340", "match": "Free turns each round: Light 3 (a full about-face), Medium 2, Heavy 1" },
+    "heatBands": {
+      "value": [ { "from": 10, "label": "Hot" }, { "from": 15, "label": "Venting" }, { "from": 25, "label": "Meltdown" } ],
+      "src": "rules.md:220", "match": "**Venting (15+):**"
+    },
+    "halfReflexRoundUp": { "value": true, "src": "rules.md:41", "match": "fixed weapons add half Reflex, rounded up" },
+    "chargeMultiplier": { "value": 2, "src": "rules.md:245", "match": "move up to double your movement" },
+
+    "pilotBaseHP": { "value": { "default": 1, "rekar": 2 }, "src": "pilots.md:43", "match": "Base HP is 1 for every species, 2 for Rekar" },
+    "pilotMove": { "value": { "base": 1, "max": 3 }, "src": "pilots.md:84", "match": "Pilot movement = 1 hex + armor thrusters" },
+    "statMax": { "value": 5, "src": "pilots.md:6", "match": "**Stats** (0–5 each" },
+    "creationStatMax": { "value": 3, "src": "pilots.md:6", "match": "A third dot in one stat is allowed (stat 3)" },
+    "levelMax": { "value": 5, "src": "pilots.md:5", "match": "**Level** 1–5" },
+    "levelUpBase": { "value": 5, "src": "pilots.md:18", "match": "**Level up** at 5 + your current level XP" },
+    "dehumanized": {
+      "value": { "baseline": 3, "min": 1, "max": 10, "fellowshipAt": 2, "fellowshipCut": 1 },
+      "src": "pilots.md:53", "match": "Baseline = 3 (mech pilot) + your backstory path's Dehumanized"
+    },
+    "dehumBands": {
+      "value": [
+        { "from": 1, "to": 2, "label": "no penalty", "fel": 0 },
+        { "from": 3, "to": 5, "label": "Fellowship −1", "fel": -1 },
+        { "from": 6, "to": 8, "label": "Fellowship −2", "fel": -2 },
+        { "from": 9, "to": 9, "label": "Fellowship −3", "fel": -3 },
+        { "from": 10, "to": 10, "label": "lost to the machine", "fel": -3 }
+      ],
+      "src": "pilots.md:59", "match": "(3–5 −1, 6–8 −2, 9–10 −3)"
+    },
+    "specialtyBonus": { "value": 2, "src": "origins.md:33", "match": "**Specialty:** +2 on pilot checks" },
+    "willpowerSpends": { "value": { "default": 1, "human": 2 }, "src": "pilots.md:37", "match": "Only one spend per fight (Humans: two, the first free" },
+    "carry": { "value": { "armor": 1, "weapons": 2, "items": 5, "stack": 3 }, "src": "pilots.md:93", "match": "Carry limit: your armor, two weapons and five other items. Up to 3 of the same single-use item" },
+    "signatureInstrument": {
+      "value": { "id": "signature-instrument", "name": "Signature instrument", "species": ["symph"], "hit": 1, "dmg": 2, "str": 3, "range": 3, "slot": false,
+        "special": "Song: ignores shields. At the start of each fight pick a damage type and 1 keyword: Brawler, Knockback 1, Precise, Scorch (energy only), Tag. Can't hurt mechs." },
+      "src": "pilots.md:118", "match": "Symph signature instrument (Symphs only): summoned, free, takes no weapon slot. +1, 2 damage, Str 3, range 3."
+    },
+    "fullConversion": {
+      "value": { "id": "full-conversion", "name": "Full conversion", "dehum": 4, "fitting": 20, "bodyImplantFittingFraction": 0.5, "burn": 1 },
+      "src": "implants.md:67", "match": "**Dehumanized +4** up front, then every body implant in that body costs no more Dehumanized"
+    },
+    "nocturnForbiddenImplants": { "value": ["synthetic-circulation-and-lungs", "extra-heart", "bio-dynamo"], "src": "implants.md:7", "match": "(synthetic circulation, extra hearts, bio-dynamo)" },
+    "symphVoiceImplants": { "value": ["black-mamba-gland"], "src": "implants.md:10", "match": "(the Black Mamba gland) ruins the singing voice" },
+    "mechadendritesAtOnce": { "value": 1, "src": "implants.md:51", "match": "one at a time" },
+    "brainStemLink": {
+      "value": { "initiative": 1, "initiativeAt5": 2, "smart": "half", "smartAt8": "full", "grapple": "full" },
+      "src": "pilots.md:81", "match": "| Brain-stem link | 10 (fitting) | +2 | +1 initiative; Smart weapons add half Reflex."
+    },
+    "cascadeTorpedoCost": { "value": 10, "src": "building.md:148", "match": "Reverse cascade torpedo (special torpedo, 10 each, only with the backstory unlock" },
+    "laserHeatEstimatePips": { "value": 2, "src": "site/ENGINE.md:179", "match": "lasers at their WEP pips (2 when none are assigned)" }
+  },
+
+  "species": {
+    "ab": { "implantDehum": 0, "src": "origins.md:25", "match": "Their implants add no Dehumanized at all" },
+    "tyrell": { "feature": { "name": "Built in service", "text": "Starts with one C-grade energy melee weapon of choice: force blade, power hammer or stiletto." }, "src": "origins.md:23", "match": "One C-grade energy melee weapon of choice" },
+    "kayarian": { "feature": { "name": "Echobone", "text": "Starts with an Echobone reactor: Light frames only, C grade only, quiet core." }, "src": "origins.md:27", "match": "Echobone reactor (Light frames only, C grade only" }
+  },
+
+  "parts": {
+    "echobone": {
+      "value": { "id": "echobone", "name": "Echobone reactor", "cat": "core", "frames": ["light"], "species": ["kayarian"], "grades": ["C"],
+        "space": 6, "power": 0, "cost": 15, "integrity": 6, "output": 8, "pips": 4,
+        "effect": "As a C-grade reactor S. Quiet core: if it moved no more than half its move this round, it can't be locked from more than 5 hexes away." },
+      "src": "building.md:74", "match": "As a C-grade reactor S"
+    }
+  },
+
+  "bulkheads": {
+    "stolen": {
+      "value": { "id": "stolen", "name": "Built-in reinforced", "effect": "Stole a Frame: armor +1, no move or space penalty", "cost": 0,
+        "armor": 1, "move": 0, "space": 0, "vs": {}, "pathOnly": true, "frame": "light" },
+      "src": "origins.md:62", "match": "A Light frame with a Reinforced bulkhead built in"
+    }
+  },
+
+  "pathParts": {
+    "r3c6": { "value": [ { "special": "stolen-frame", "label": "Light frame (armor +1)" } ], "src": "origins.md:62", "match": "A Light frame with a Reinforced bulkhead built in" },
+    "r4c5": { "value": [ { "special": "reactor-by-frame", "grade": "B", "label": "B-grade reactor" } ], "src": "origins.md:72", "match": "Salvaged B-grade reactor of your frame's size" }
+  }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mech TTRPG builder · pilot, mech and sheet (rules v0.48)</title>
+  <meta name="description" content="Fan-made playtest builder for a mech tabletop RPG: backstory chart, hangar and a one-page sheet.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pilot.css">
+  <link rel="stylesheet" href="css/mech.css">
+  <link rel="stylesheet" href="css/sheet.css">
+  <style id="page-style">@page { size: A4 landscape; margin: 8mm; }</style>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-view="pilot">
+  <!-- Shared SVG definitions: chalk strokes, blueprint paper grain, hatch patterns. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Chalk: ruled strokes get a slightly rough edge and a speckled grain. -->
+      <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="8" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.55" result="grain"/>
+        <feComposite in="rough" in2="grain" operator="in" result="speckled"/>
+        <feGaussianBlur in="rough" stdDeviation="1.6" result="dust"/>
+        <feComponentTransfer in="dust" result="dustA"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+        <feMerge><feMergeNode in="dustA"/><feMergeNode in="speckled"/></feMerge>
+      </filter>
+      <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.92  0 0 0 0 1  0 0 0 0.16 -0.03"/>
+      </filter>
+      <filter id="paper-mottle" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" seed="11"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.02  0 0 0 0 0.06  0 0 0 0 0.14  0 0 0 -1.1 0.62"/>
+      </filter>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="rgba(0,0,0,.15)"/>
+        <rect width="3.5" height="8" fill="rgba(255,90,70,.75)"/>
+      </pattern>
+      <pattern id="hatch-chalk" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="9" height="9" fill="rgba(4,16,31,.35)"/>
+        <rect width="2.2" height="9" fill="rgba(234,242,255,.55)"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Mech TTRPG</span>
+      <button type="button" class="brand-sub" id="btn-about" title="About this tool">builder · v0.48</button>
+    </div>
+    <nav id="nav" class="tabs" aria-label="Screens">
+      <button type="button" class="push nav-btn" data-view="pilot"><span class="led green"></span><span class="nav-no">01</span><span>Pilot</span></button>
+      <button type="button" class="push nav-btn" data-view="mech"><span class="led green"></span><span class="nav-no">02</span><span>Mech</span></button>
+      <button type="button" class="push nav-btn" data-view="sheet"><span class="led green"></span><span class="nav-no">03</span><span>Sheet</span></button>
+    </nav>
+    <div class="header-tools">
+      <span class="tool-label" id="name-mode-label">Weapon names</span>
+      <div id="name-mode" class="seg" role="radiogroup" aria-labelledby="name-mode-label">
+        <button type="button" class="seg-btn" role="radio" data-mode="standard" title="Grade, code and nickname: C-RG-14 Gungnir">Standard</button>
+        <button type="button" class="seg-btn" role="radio" data-mode="german" title="German alternative: Schienenkanone 14L">German</button>
+        <button type="button" class="seg-btn" role="radio" data-mode="custom" title="Click any weapon name to rename it">Custom</button>
+      </div>
+      <button type="button" id="btn-roster" class="push small" aria-haspopup="dialog" aria-expanded="false" title="Saved builds, JSON export and import, share links"><span class="led amber" id="roster-led"></span>Roster</button>
+      <button type="button" id="reset-all" class="push red small" title="Clear the pilot and the mech (asks first)">Start over</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="screen-pilot" class="screen" aria-label="Pilot: the recruiter's front hall"></section>
+    <section id="screen-mech" class="screen" aria-label="Mech: the hangar" hidden></section>
+    <section id="screen-sheet" class="screen" aria-label="Sheet: pilot and mech on one page" hidden></section>
+  </main>
+</body>
+</html>

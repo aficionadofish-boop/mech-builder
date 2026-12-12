@@ -1,0 +1,1269 @@
+{
+ "_note": "Sample states for screenshots and design review. Open index.html?demo=<name>. Paths and builds come from origins.md, pregens.md and building.md.",
+ "pilot-empty": {
+  "view": "pilot"
+ },
+ "pilot-mid": {
+  "view": "pilot",
+  "pilot": {
+   "name": "Liora Vey",
+   "species": "symph",
+   "path": [
+    3,
+    3,
+    null,
+    null
+   ],
+   "armor": "light"
+  }
+ },
+ "pilot-done": {
+  "view": "pilot",
+  "pilot": {
+   "name": "Mara Vance",
+   "species": "human",
+   "path": [
+    3,
+    4,
+    3,
+    2
+   ],
+   "dots": {
+    "species": "willpower",
+    "r2": "reflex",
+    "r4": "willpower"
+   },
+   "specialty": "urban",
+   "armor": "medium",
+   "choices": {
+    "r3c4:trait": "sound-constitution"
+   },
+   "hatred": {
+    "r4": "the army that besieged her garrison"
+   }
+  }
+ },
+ "pilot-nocturn": {
+  "view": "pilot",
+  "pilot": {
+   "name": "",
+   "species": "nocturn",
+   "path": [
+    1,
+    2,
+    2,
+    2
+   ],
+   "specialty": "charm",
+   "armor": "light",
+   "dots": {
+    "species": "fellowship",
+    "r2": "fellowship",
+    "r4": "reflex"
+   },
+   "choices": {
+    "r3c2:0:part": "monoblade"
+   },
+   "hatred": {
+    "r4": "the rival she beat"
+   }
+  }
+ },
+ "mech-empty": {
+  "view": "mech"
+ },
+ "mech-mid": {
+  "view": "mech",
+  "mech": {
+   "frame": "medium",
+   "bulkhead": "reactive",
+   "budget": "prebuilt",
+   "nextUid": 7,
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 5,
+     "id": "autocannon",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-1"
+    },
+    {
+     "uid": 6,
+     "id": "missile-rack",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-2"
+    }
+   ]
+  }
+ },
+ "mech-nearly-full": {
+  "view": "mech",
+  "mech": {
+   "frame": "medium",
+   "bulkhead": "reactive",
+   "budget": "prebuilt",
+   "nextUid": 13,
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 5,
+     "id": "shield-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 6,
+     "id": "heat-sink",
+     "grade": "C",
+     "on": false
+    },
+    {
+     "uid": 7,
+     "id": "ammo-s",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 8,
+     "id": "frame-reinf",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 9,
+     "id": "missile-rack",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-1"
+    },
+    {
+     "uid": 10,
+     "id": "autocannon",
+     "grade": "A",
+     "on": true,
+     "slot": "gimbal-2"
+    },
+    {
+     "uid": 11,
+     "id": "laser-m",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-3"
+    }
+   ]
+  },
+  "ui": {
+   "targetSlot": "hand-L"
+  }
+ },
+ "mech-full": {
+  "view": "mech",
+  "pilot": {
+   "name": "Mara Vance",
+   "species": "human",
+   "path": [
+    3,
+    4,
+    3,
+    2
+   ],
+   "dots": {
+    "species": "willpower",
+    "r2": "reflex",
+    "r4": "willpower"
+   },
+   "specialty": "urban",
+   "armor": "medium",
+   "choices": {
+    "r3c4:trait": "sound-constitution"
+   },
+   "hatred": {
+    "r4": "the army that besieged her garrison"
+   }
+  },
+  "mech": {
+   "frame": "heavy",
+   "bulkhead": "military",
+   "budget": "pilot",
+   "nextUid": 11,
+   "pips": {
+    "WEP": {
+     "8": 2
+    },
+    "ENG": 4,
+    "SHD": 0
+   },
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-l",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C",
+     "on": true,
+     "free": true,
+     "src": "r3c4:0"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 5,
+     "id": "shield-l",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 6,
+     "id": "heat-sink",
+     "grade": "C",
+     "on": false,
+     "free": true,
+     "src": "r4c3:0"
+    },
+    {
+     "uid": 7,
+     "id": "frame-reinf",
+     "grade": "C",
+     "on": true,
+     "free": true,
+     "src": "r4c3:1"
+    },
+    {
+     "uid": 8,
+     "id": "railgun",
+     "grade": "C",
+     "on": true,
+     "slot": "hand-R"
+    },
+    {
+     "uid": 9,
+     "id": "missile-rack",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-1"
+    },
+    {
+     "uid": 10,
+     "id": "autocannon",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-2",
+     "free": true,
+     "src": "r3c4:1"
+    }
+   ]
+  }
+ },
+ "mech-over": {
+  "view": "mech",
+  "nameMode": "standard",
+  "mech": {
+   "frame": "medium",
+   "bulkhead": "reactive",
+   "budget": "prebuilt",
+   "nextUid": 10,
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 5,
+     "id": "shield-m",
+     "grade": "C",
+     "on": true
+    },
+    {
+     "uid": 6,
+     "id": "laser-m",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-1"
+    },
+    {
+     "uid": 7,
+     "id": "xrail",
+     "grade": "A",
+     "on": true,
+     "slot": "hand-L"
+    },
+    {
+     "uid": 8,
+     "id": "missile-rack",
+     "grade": "C",
+     "on": true,
+     "slot": "gimbal-2"
+    },
+    {
+     "uid": 9,
+     "id": "hammer",
+     "grade": "C",
+     "on": true,
+     "slot": "hand-R"
+    }
+   ]
+  },
+  "ui": {
+   "filters": {
+    "fits": true,
+    "affordable": true,
+    "powered": false
+   }
+  }
+ },
+ "pregen-mara": {
+  "view": "sheet",
+  "pilot": {
+   "name": "Mara Vance",
+   "species": "human",
+   "path": [
+    3,
+    4,
+    3,
+    2
+   ],
+   "dots": {
+    "species": "willpower",
+    "r2": "reflex",
+    "r4": "willpower"
+   },
+   "specialty": "urban",
+   "armor": "medium",
+   "choices": {
+    "r3c4:trait": "sound-constitution"
+   },
+   "hatred": {
+    "r4": "the army that besieged her garrison"
+   },
+   "gear": {
+    "weapons": [
+     "marksman-rifle",
+     "pistol"
+    ],
+    "items": [
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     },
+     "emergency-beacon",
+     "night-vision-goggles",
+     "survival-kit"
+    ]
+   },
+   "callsign": "Long Shot",
+   "notes": "Pregen from pregens.md: Human, Bastion-rail."
+  },
+  "mech": {
+   "frame": "heavy",
+   "bulkhead": "military",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-l",
+     "grade": "C"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C",
+     "free": true,
+     "src": "r3c4:0"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C"
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C"
+    },
+    {
+     "uid": 5,
+     "id": "shield-l",
+     "grade": "C"
+    },
+    {
+     "uid": 6,
+     "id": "heat-sink",
+     "grade": "C",
+     "free": true,
+     "src": "r4c3:0"
+    },
+    {
+     "uid": 7,
+     "id": "frame-reinf",
+     "grade": "C",
+     "free": true,
+     "src": "r4c3:1"
+    },
+    {
+     "uid": 8,
+     "id": "railgun",
+     "grade": "C",
+     "slot": "hand-R"
+    },
+    {
+     "uid": 9,
+     "id": "missile-rack",
+     "grade": "C"
+    },
+    {
+     "uid": 10,
+     "id": "autocannon",
+     "grade": "C",
+     "free": true,
+     "src": "r3c4:1"
+    }
+   ],
+   "pips": {
+    "WEP": {
+     "8": 2
+    },
+    "ENG": 4,
+    "SHD": 0
+   },
+   "nextUid": 11
+  }
+ },
+ "pregen-tavik": {
+  "view": "sheet",
+  "pilot": {
+   "name": "Tavik Orrun",
+   "species": "tyrell",
+   "path": [
+    3,
+    2,
+    3,
+    4
+   ],
+   "dots": {
+    "species": "reflex",
+    "r2": "reflex",
+    "r4": "willpower"
+   },
+   "armor": "heavy",
+   "choices": {
+    "species:0:part": "hammer",
+    "r3c2:0:part": "claws"
+   },
+   "hatred": {
+    "r4": "the warlord's army"
+   },
+   "gear": {
+    "weapons": [
+     "shotgun",
+     "knife"
+    ],
+    "items": [
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     },
+     "emergency-beacon",
+     "toolkit",
+     "climbing-kit"
+    ]
+   },
+   "callsign": "Anvil",
+   "notes": "Pregen from pregens.md: Tyrell, Grappler-hammer."
+  },
+  "mech": {
+   "frame": "heavy",
+   "bulkhead": "reinforced",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-l",
+     "grade": "C"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C"
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C"
+    },
+    {
+     "uid": 5,
+     "id": "shield-l",
+     "grade": "B"
+    },
+    {
+     "uid": 6,
+     "id": "frame-reinf",
+     "grade": "C",
+     "free": true,
+     "src": "r4c3:1"
+    },
+    {
+     "uid": 7,
+     "id": "heat-sink",
+     "grade": "C",
+     "free": true,
+     "src": "r4c3:0"
+    },
+    {
+     "uid": 8,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 9,
+     "id": "hammer",
+     "grade": "C",
+     "free": true,
+     "src": "species:0"
+    },
+    {
+     "uid": 10,
+     "id": "claws",
+     "grade": "C",
+     "free": true,
+     "src": "r3c2:0"
+    },
+    {
+     "uid": 11,
+     "id": "rotary",
+     "grade": "C"
+    },
+    {
+     "uid": 12,
+     "id": "rotary",
+     "grade": "C"
+    }
+   ],
+   "pips": {
+    "WEP": {
+     "9": 1
+    },
+    "ENG": 4,
+    "SHD": 1
+   },
+   "nextUid": 13
+  }
+ },
+ "pregen-liora": {
+  "view": "sheet",
+  "pilot": {
+   "name": "Liora Vey",
+   "species": "symph",
+   "path": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "dots": {
+    "species": "willpower",
+    "r2": "fellowship",
+    "r4": "fellowship"
+   },
+   "armor": "light",
+   "hatred": {
+    "r4": "the gossip press"
+   },
+   "gear": {
+    "weapons": [
+     "signature-instrument",
+     "pistol",
+     "knife"
+    ],
+    "items": [
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     },
+     "emergency-beacon",
+     "disguise-kit",
+     "vacuum-seal"
+    ]
+   },
+   "callsign": "Encore",
+   "notes": "Pregen from pregens.md: Symph, Symph-M."
+  },
+  "mech": {
+   "frame": "medium",
+   "bulkhead": "reactive",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-m",
+     "grade": "C"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C"
+    },
+    {
+     "uid": 4,
+     "id": "module-reinf",
+     "grade": "C",
+     "target": "head"
+    },
+    {
+     "uid": 5,
+     "id": "life-m",
+     "grade": "C"
+    },
+    {
+     "uid": 6,
+     "id": "tempo",
+     "grade": "C"
+    },
+    {
+     "uid": 7,
+     "id": "frame-reinf",
+     "grade": "C"
+    },
+    {
+     "uid": 8,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 9,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 10,
+     "id": "ammo-s",
+     "grade": "C"
+    },
+    {
+     "uid": 11,
+     "id": "amp-m",
+     "grade": "C"
+    },
+    {
+     "uid": 12,
+     "id": "autocannon",
+     "grade": "C"
+    },
+    {
+     "uid": 13,
+     "id": "missile-rack",
+     "grade": "C"
+    },
+    {
+     "uid": 14,
+     "id": "rotary",
+     "grade": "C"
+    }
+   ],
+   "pips": {
+    "ENG": 5
+   },
+   "nextUid": 15
+  }
+ },
+ "pregen-sef": {
+  "view": "sheet",
+  "pilot": {
+   "name": "Sef Talun",
+   "species": "kayarian",
+   "path": [
+    4,
+    5,
+    6,
+    6
+   ],
+   "dots": {
+    "species": "reflex",
+    "r2": "willpower",
+    "r4": "reflex"
+   },
+   "specialty": "forest",
+   "armor": "light",
+   "choices": {
+    "r4c6:0:part": "laser-s",
+    "r5c6:trait": "sharp-eyes"
+   },
+   "hatred": {
+    "r4": "the army he left"
+   },
+   "sold": [
+    "r2c4:0"
+   ],
+   "gear": {
+    "weapons": [
+     "marksman-rifle",
+     "knife"
+    ],
+    "items": [
+     "night-vision-goggles",
+     "climbing-kit",
+     "survival-kit",
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     }
+    ]
+   },
+   "callsign": "Hush",
+   "notes": "Pregen from pregens.md: Kayarian, Stalker."
+  },
+  "mech": {
+   "frame": "light",
+   "bulkhead": "lightweight",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "echobone",
+     "grade": "C",
+     "free": true,
+     "src": "species:0"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C"
+    },
+    {
+     "uid": 4,
+     "id": "life-s",
+     "grade": "C"
+    },
+    {
+     "uid": 5,
+     "id": "targeting",
+     "grade": "C"
+    },
+    {
+     "uid": 6,
+     "id": "frame-reinf",
+     "grade": "C"
+    },
+    {
+     "uid": 7,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 8,
+     "id": "ammo-s",
+     "grade": "C",
+     "free": true,
+     "src": "r3c5:0"
+    },
+    {
+     "uid": 9,
+     "id": "rotary",
+     "grade": "C"
+    },
+    {
+     "uid": 10,
+     "id": "laser-s",
+     "grade": "C",
+     "free": true,
+     "src": "r4c6:0"
+    },
+    {
+     "uid": 11,
+     "id": "torpedo",
+     "grade": "C",
+     "torpedoes": 2,
+     "free": true,
+     "src": "r3c5:1"
+    },
+    {
+     "uid": 12,
+     "id": "torpedo",
+     "grade": "C",
+     "torpedoes": 2
+    }
+   ],
+   "pips": {
+    "WEP": {
+     "10": 2
+    },
+    "ENG": 2
+   },
+   "nextUid": 13
+  }
+ },
+ "pregen-brakka": {
+  "view": "sheet",
+  "pilot": {
+   "name": "Brakka",
+   "species": "rekar",
+   "path": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "dots": {
+    "species": "willpower",
+    "r2": "reflex",
+    "r4": "reflex"
+   },
+   "armor": "heavy",
+   "choices": {
+    "r3c2:0:part": "bolt-gun"
+   },
+   "hatred": {
+    "r4": "the rival champion"
+   },
+   "gear": {
+    "weapons": [
+     "shotgun",
+     "knife"
+    ],
+    "items": [
+     "toolkit",
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     },
+     "emergency-beacon",
+     "survival-kit"
+    ]
+   },
+   "callsign": "Clinch",
+   "notes": "Pregen from pregens.md: Rekar, Wrestler."
+  },
+  "mech": {
+   "frame": "medium",
+   "bulkhead": "reactive",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-m",
+     "grade": "C"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C"
+    },
+    {
+     "uid": 4,
+     "id": "life-s",
+     "grade": "C"
+    },
+    {
+     "uid": 5,
+     "id": "shield-m",
+     "grade": "C"
+    },
+    {
+     "uid": 6,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 7,
+     "id": "ammo-s",
+     "grade": "C"
+    },
+    {
+     "uid": 8,
+     "id": "frame-reinf",
+     "grade": "C"
+    },
+    {
+     "uid": 9,
+     "id": "bolt-gun",
+     "grade": "C",
+     "free": true,
+     "src": "r3c2:0"
+    },
+    {
+     "uid": 10,
+     "id": "claws",
+     "grade": "C"
+    },
+    {
+     "uid": 11,
+     "id": "autocannon",
+     "grade": "A"
+    },
+    {
+     "uid": 12,
+     "id": "missile-rack",
+     "grade": "C"
+    },
+    {
+     "uid": 13,
+     "id": "rotary",
+     "grade": "C"
+    }
+   ],
+   "pips": {
+    "ENG": 3,
+    "SHD": 2
+   },
+   "nextUid": 14
+  }
+ },
+ "pregen-tally": {
+  "view": "sheet",
+  "pilot": {
+   "name": "TALLY-9",
+   "species": "ab",
+   "path": [
+    2,
+    2,
+    3,
+    2
+   ],
+   "dots": {
+    "species": "reflex",
+    "r2": "reflex",
+    "r4": "willpower"
+   },
+   "armor": "medium",
+   "choices": {
+    "r3c2:0:part": "bolt-gun"
+   },
+   "hatred": {
+    "r4": "the besiegers"
+   },
+   "sold": [
+    "r3c2:0",
+    "r4c3:1"
+   ],
+   "gear": {
+    "weapons": [
+     "marksman-rifle",
+     "pistol"
+    ],
+    "items": [
+     "hacking-rig",
+     "toolkit",
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     },
+     "emergency-beacon"
+    ]
+   },
+   "callsign": "Nine",
+   "notes": "Pregen from pregens.md: Artificial Being, Lancer."
+  },
+  "mech": {
+   "frame": "heavy",
+   "bulkhead": "military",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-l",
+     "grade": "C"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "C"
+    },
+    {
+     "uid": 4,
+     "id": "life-m",
+     "grade": "C"
+    },
+    {
+     "uid": 5,
+     "id": "shield-m",
+     "grade": "C"
+    },
+    {
+     "uid": 6,
+     "id": "heat-sink",
+     "grade": "C",
+     "free": true,
+     "src": "r4c3:0"
+    },
+    {
+     "uid": 7,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 8,
+     "id": "ammo-s",
+     "grade": "C"
+    },
+    {
+     "uid": 9,
+     "id": "railgun",
+     "grade": "C"
+    },
+    {
+     "uid": 10,
+     "id": "mass-driver",
+     "grade": "C"
+    },
+    {
+     "uid": 11,
+     "id": "missile-rack",
+     "grade": "C"
+    },
+    {
+     "uid": 12,
+     "id": "rotary",
+     "grade": "C"
+    }
+   ],
+   "pips": {
+    "WEP": {
+     "9": 2
+    },
+    "ENG": 4,
+    "SHD": 0
+   },
+   "nextUid": 13
+  }
+ },
+ "pregen-ysolde": {
+  "view": "sheet",
+  "pilot": {
+   "name": "Ysolde Carrow",
+   "species": "nocturn",
+   "path": [
+    4,
+    3,
+    4,
+    4
+   ],
+   "dots": {
+    "species": "fellowship",
+    "r2": "willpower",
+    "r4": "reflex"
+   },
+   "specialty": "intimidation",
+   "armor": "light",
+   "hatred": {
+    "r4": "the House elders"
+   },
+   "vials": 2,
+   "gear": {
+    "weapons": [
+     "pistol",
+     "knife"
+    ],
+    "items": [
+     "first-aid-kit",
+     {
+      "id": "med-stim",
+      "qty": 3
+     },
+     "emergency-beacon",
+     "disguise-kit",
+     "night-vision-goggles"
+    ]
+   },
+   "callsign": "Nightfall",
+   "notes": "Pregen from pregens.md: Nocturn, Missile boat."
+  },
+  "mech": {
+   "frame": "heavy",
+   "bulkhead": "reinforced",
+   "budget": "pilot",
+   "parts": [
+    {
+     "uid": 1,
+     "id": "reactor-l",
+     "grade": "C"
+    },
+    {
+     "uid": 2,
+     "id": "distributor",
+     "grade": "C"
+    },
+    {
+     "uid": 3,
+     "id": "sensors",
+     "grade": "A",
+     "free": true,
+     "src": "r3c3:0"
+    },
+    {
+     "uid": 4,
+     "id": "life-s",
+     "grade": "C"
+    },
+    {
+     "uid": 5,
+     "id": "ammo-m",
+     "grade": "C"
+    },
+    {
+     "uid": 6,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 7,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 8,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 9,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 10,
+     "id": "heat-sink",
+     "grade": "C"
+    },
+    {
+     "uid": 11,
+     "id": "missile-rack",
+     "grade": "C",
+     "free": true,
+     "src": "r2c4:0"
+    },
+    {
+     "uid": 12,
+     "id": "missile-rack",
+     "grade": "C"
+    },
+    {
+     "uid": 13,
+     "id": "missile-rack",
+     "grade": "C"
+    },
+    {
+     "uid": 14,
+     "id": "missile-rack",
+     "grade": "C"
+    }
+   ],
+   "pips": {
+    "ENG": 6
+   },
+   "nextUid": 15
+  }
+ }
+}

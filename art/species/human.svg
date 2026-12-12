@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" data-species="human">
+  <!-- Human pilot in a flight suit, helmet under the arm. Swappable art: .fig = body, .glow = lit details. -->
+  <style>[data-species="human"] .fig{fill:#0a1224} [data-species="human"] .glow{fill:#9fd3ff}</style>
+  <g class="fig">
+    <circle cx="100" cy="46" r="21"/>
+    <path d="M90 64 L110 64 L112 80 L88 80 Z"/>
+    <path d="M62 84 Q100 72 138 84 L144 128 L136 214 L64 214 L56 128 Z"/>
+    <path d="M62 86 L48 96 L40 170 L46 236 L58 236 L60 172 L66 120 Z"/>
+    <path d="M138 86 L152 96 L162 160 L150 206 L140 200 L146 160 L136 120 Z"/>
+    <circle cx="154" cy="214" r="22"/>
+    <path d="M66 210 L98 210 L96 300 L94 398 L70 404 L72 300 Z"/>
+    <path d="M102 210 L134 210 L128 300 L130 404 L106 398 L104 300 Z"/>
+    <path d="M64 396 L96 394 L98 410 L58 410 Z"/>
+    <path d="M104 394 L136 396 L142 410 L102 410 Z"/>
+  </g>
+  <circle class="glow" cx="93" cy="45" r="2.1" opacity=".85"/><circle class="glow" cx="107" cy="45" r="2.1" opacity=".85"/>
+  <rect class="glow" x="143" y="206" width="22" height="7" rx="3" opacity=".8"/>
+</svg>

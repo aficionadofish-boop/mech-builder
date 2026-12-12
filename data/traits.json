@@ -1,0 +1,242 @@
+{
+ "unique": {
+  "decadence": {
+   "name": "Decadence",
+   "from": "Pampered (Row 2)",
+   "text": "+1 to resist poisons and drugs of all kinds",
+   "src": "traits.md:41"
+  },
+  "muscle-memory": {
+   "name": "Muscle Memory",
+   "from": "Sim Prodigy (Row 2)",
+   "text": "+2 initiative in the first round of every fight",
+   "src": "traits.md:42",
+   "initRound1": 2
+  },
+  "ambusher": {
+   "name": "Ambusher",
+   "from": "Militia Youth (Row 2)",
+   "text": "+1 to checks to set up ambushes, hides and traps",
+   "src": "traits.md:43"
+  },
+  "scavenger": {
+   "name": "Scavenger",
+   "from": "Salvage Clan (Row 2)",
+   "text": "Once per mission, when you search wrecks after a fight, you find one extra usable part (C grade, the GM picks)",
+   "src": "traits.md:44"
+  },
+  "battle-plan": {
+   "name": "Battle Plan",
+   "from": "Officer Academy (Row 3)",
+   "text": "If your squad agreed on a plan before the fight, everyone in it gets +1 initiative in round 1. Several Battle Plans in one squad don't add up",
+   "src": "traits.md:45",
+   "squadInitRound1": 1
+  },
+  "hatred": {
+   "name": "Hatred",
+   "from": "Every Row 4 pick (defining moment), Vengeance (Row 5). No limit: you can hate several",
+   "text": "Name a specific group tied to your defining moment. −2 to every non-hostile roll with them. You may give up all upsides of one earlier pick on the chart (not your species): its dot (you start with fewer dots), credits, parts, trait and unlocks. Its downsides stay (Dehumanized). In exchange, +1 to melee attack rolls against them",
+   "src": "traits.md:46",
+   "named": true,
+   "giveUp": true
+  },
+  "chain-of-command": {
+   "name": "Chain of Command",
+   "from": "Cadet School (Row 2)",
+   "text": "+1 to Fellowship checks when giving direct orders to your subordinates",
+   "src": "traits.md:47"
+  },
+  "endurance": {
+   "name": "Endurance",
+   "from": "Endurance (Row 5)",
+   "text": "Every module of any mech you pilot has +3 integrity",
+   "src": "traits.md:48",
+   "moduleIntegrity": 3
+  },
+  "fortune": {
+   "name": "Fortune",
+   "from": "Fortune (Row 5)",
+   "text": "When you burn Willpower to survive, roll d10: on 1–4 (40 %) the point isn't burned",
+   "src": "traits.md:49"
+  },
+  "infamous": {
+   "name": "Infamous",
+   "from": "Vengeance (Row 5)",
+   "text": "Same target as that Hatred. They will sometimes sabotage you or send people to kill you (GM's call). You ignore every Fellowship penalty (Dehumanized, Hatred, anything else) on intimidation checks against them",
+   "src": "traits.md:50",
+   "named": true
+  },
+  "air-of-authority": {
+   "name": "Air of Authority",
+   "from": "Renown (Row 5)",
+   "text": "The Fellowship 2+ effects: your Willpower reroll can go to an ally's roll, and Dehumanized −1. Doesn't stack with Fellowship 2+ (limit 1)",
+   "src": "traits.md:51",
+   "asFellowship2": true
+  },
+  "heirloom": {
+   "name": "Heirloom",
+   "from": "Pride (Row 5)",
+   "text": "Choose one item, yours from the start (below)",
+   "src": "traits.md:52",
+   "choice": "heirloom"
+  },
+  "generic": {
+   "name": "Generic trait",
+   "from": "choice",
+   "text": "One generic trait of your choice.",
+   "choice": "generic"
+  }
+ },
+ "generic": {
+  "sound-constitution": {
+   "name": "Sound Constitution",
+   "text": "+2 pilot HP",
+   "limitText": "no limit",
+   "src": "traits.md:16",
+   "limit": null,
+   "hp": 2
+  },
+  "nimble": {
+   "name": "Nimble",
+   "text": "+1 to dodge mech tramples. When you fail the Reflex check against a trample, you may lose two limbs (destroyed) instead of dying. Out of limbs: no longer works",
+   "limitText": "no limit",
+   "src": "traits.md:17",
+   "limit": null
+  },
+  "swift": {
+   "name": "Swift",
+   "text": "+1 pilot movement",
+   "limitText": "no limit",
+   "src": "traits.md:18",
+   "limit": null,
+   "move": 1
+  },
+  "learned-survivor": {
+   "name": "Learned Survivor",
+   "text": "+1 to out-of-combat checks for surviving or navigating in one terrain",
+   "limitText": "1 per terrain",
+   "src": "traits.md:19",
+   "limit": 1,
+   "limitPer": "terrain"
+  },
+  "great-success": {
+   "name": "Great Success",
+   "text": "Add 1 DoS to an out-of-combat check that already has at least 1 DoS. Once per mission in the field, and once more between missions",
+   "limitText": "not set",
+   "src": "traits.md:20",
+   "limit": null
+  },
+  "medic": {
+   "name": "Medic",
+   "text": "+1 to checks with a first aid kit or medical machines",
+   "limitText": "1",
+   "src": "traits.md:21",
+   "limit": 1
+  },
+  "haggler": {
+   "name": "Haggler",
+   "text": "+1 to Fellowship checks for buying parts",
+   "limitText": "1",
+   "src": "traits.md:22",
+   "limit": 1
+  },
+  "sharp-eyes": {
+   "name": "Sharp Eyes",
+   "text": "You spot silent-running mechs 3 hexes farther at night (rules.md §8). No check: in range you see it, out of range you don't",
+   "limitText": "1",
+   "src": "traits.md:23",
+   "limit": 1
+  },
+  "steel-nerves": {
+   "name": "Steel Nerves",
+   "text": "+1 to checks against fear, interrogation and mind effects",
+   "limitText": "1",
+   "src": "traits.md:24",
+   "limit": 1
+  },
+  "linguist": {
+   "name": "Linguist",
+   "text": "You speak one more species' language: +1 to Fellowship checks with them",
+   "limitText": "1 per species",
+   "src": "traits.md:25",
+   "limit": 1,
+   "limitPer": "species"
+  },
+  "marksman": {
+   "name": "Marksman",
+   "text": "+1 to hit with pilot weapons (on foot)",
+   "limitText": "1",
+   "src": "traits.md:26",
+   "limit": 1
+  },
+  "light-sleeper": {
+   "name": "Light Sleeper",
+   "text": "Ignore the surprise penalty (−5 initiative) when attacked while resting",
+   "limitText": "1",
+   "src": "traits.md:27",
+   "limit": 1
+  }
+ },
+ "heirloom": {
+  "prismatic": {
+   "name": "Prismatic shield generator",
+   "text": "B grade, fits any frame, Light included. Space, power and module stats as a B-grade shield generator (M on Light and Medium, L on Heavy). Instead of a value and popping, it has shield HP: 8 / 12 / 16 (Light / Medium / Heavy), and a threshold (SHD pips + grade modifier). A hit's damage is counted before armor (base damage × DoS). At or above the threshold, it comes off the shield HP first, and what's left goes through (armor then takes off armor × DoS). Below the threshold, the hit does nothing at all. Damage with no roll from outside the mech (explosions, spores, collisions, pod blasts) hits it the same way. Damage from inside (heat, your own cook-offs, Corroded) bypasses it. Missiles get no bonus against it (Shieldbreaker doesn't apply). At 0 shield HP it's down until the end of the fight (a normal shield comes back every round). Amps (Song) ignore it like any shield.",
+   "src": "traits.md:55",
+   "grade": "B",
+   "shieldHP": {
+    "light": 8,
+    "medium": 12,
+    "heavy": 16
+   },
+   "anyFrame": true
+  },
+  "divine-bolt": {
+   "name": "Divine captive bolt gun",
+   "text": "A grade (Strength +1). Divine: it hits creatures that are phased, spectral or untouchable for any other paracausal reason, as long as they're in melee range. You can also charge such creatures, even when their non-presence would normally prevent it.",
+   "src": "traits.md:61",
+   "grade": "A",
+   "part": "bolt-gun"
+  }
+ },
+ "levels": {
+  "2": [
+   {
+    "id": "first-strike",
+    "name": "First Strike",
+    "text": "The first attack you make each fight: roll twice and take the higher",
+    "src": "traits.md:71"
+   },
+   {
+    "id": "heat-tolerance",
+    "name": "Heat Tolerance",
+    "text": "Meltdown at 30+ heat instead of 25+",
+    "src": "traits.md:72",
+    "meltdownAt": 30
+   },
+   {
+    "id": "wrecking-ball",
+    "name": "Wrecking Ball",
+    "text": "Charging ignores extra movement costs: flattening smaller cover (+1 move) and difficult terrain (2 per hex, rules.md §11)",
+    "src": "traits.md:73"
+   },
+   {
+    "id": "heavy-swing",
+    "name": "Heavy Swing",
+    "text": "Can be taken more than once. With N copies, before each attack with a kinetic melee weapon, you may take −N to hit for +N base damage, multiplied by DoS like the rest (all your copies or none)",
+    "src": "traits.md:74",
+    "repeatable": true
+   },
+   {
+    "id": "generic",
+    "name": "A generic trait",
+    "text": "Any you can still take without going over its limit",
+    "src": "traits.md:75",
+    "choice": "generic"
+   }
+  ],
+  "3": [],
+  "4": [],
+  "5": []
+ },
+ "_source": "traits.md v0.48. Generated by tools/extract.py: do not edit."
+}

@@ -1,0 +1,242 @@
+/* Base: industrial control-panel chrome. Tokens, header, metal keys, push buttons, flip switches, LEDs,
+   chips, badges, toasts. Fonts are bundled in fonts/ (SIL OFL). The scenes (hall, blueprint) style themselves. */
+@import url("../fonts/fonts.css");
+
+:root {
+  --font-ui: "Chakra Petch", "Bahnschrift", "Arial Narrow", sans-serif;
+  --font-cond: "Chakra Petch", "Bahnschrift SemiCondensed", "Arial Narrow", sans-serif;
+  --font-stencil: "Saira Stencil One", "Chakra Petch", Impact, sans-serif;
+  --font-hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  --font-mono: "Share Tech Mono", "Cascadia Mono", Consolas, monospace;
+
+  --ink: #ececec;
+  --ink-dim: #b0b0b0;
+  --ink-faint: #7c7c7c;
+  --bg: #000;
+  --panel: #0b0b0b;
+  --panel-2: #141414;
+  --edge: #2c2c2c;
+  --line: #262626;
+  --amber: #ffab00;
+  --red: #ff2626;
+  --green: #2bff4f;
+  --accent: var(--amber);
+  --accent-ink: #150c00;
+  --good: #2bff4f;
+  --warn: #ffab00;
+  --bad: #ff3b30;
+  --exit: #39ff8a;
+  --header-h: 56px;
+
+  /* Metal finishes */
+  --brushed: repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px);
+  --bead: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0'/></filter><rect width='120' height='120' filter='url(%23b)'/></svg>");
+  --key: linear-gradient(180deg, #4b4f55 0%, #33363b 48%, #26292d 52%, #2e3135 100%);
+  --key-on: linear-gradient(180deg, #1c1e21, #2a2d31);
+  --plate: linear-gradient(180deg, #8d9196 0%, #6a6e73 46%, #575b60 54%, #6f7378 100%);
+  --screws:
+    radial-gradient(circle at 10px 10px, #9aa0a6 0 2px, #2a2d31 2.6px, #000 3.4px, transparent 3.8px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #9aa0a6 0 2px, #2a2d31 2.6px, #000 3.4px, transparent 3.8px),
+    radial-gradient(circle at 10px calc(100% - 10px), #9aa0a6 0 2px, #2a2d31 2.6px, #000 3.4px, transparent 3.8px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #9aa0a6 0 2px, #2a2d31 2.6px, #000 3.4px, transparent 3.8px);
+  --chamfer: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  --chamfer-s: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; min-width: 1200px;
+  font-family: var(--font-ui); font-size: 14px; line-height: 1.35;
+  color: var(--ink); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+.muted { color: var(--ink-faint); }
+.small { font-size: 12px; }
+.bad { color: var(--bad); }
+
+/* Engraved label text on metal */
+.engraved { color: #d8d8d8; text-shadow: 0 -1px 0 #000, 0 1px 0 rgba(255,255,255,.12); }
+
+/* ---------- LEDs ---------- */
+.led {
+  display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a4a4a, #151515 70%); box-shadow: 0 0 0 1px #000, inset 0 0 2px #000;
+}
+.led.on.green { background: radial-gradient(circle at 35% 30%, #e6ffe9, var(--green) 45%, #0a8a22); box-shadow: 0 0 0 1px #000, 0 0 6px var(--green), 0 0 14px rgba(43,255,79,.55); }
+.led.on.amber { background: radial-gradient(circle at 35% 30%, #fff1cc, var(--amber) 45%, #a35d00); box-shadow: 0 0 0 1px #000, 0 0 6px var(--amber), 0 0 14px rgba(255,171,0,.55); }
+.led.on.red { background: radial-gradient(circle at 35% 30%, #ffd6d6, var(--red) 45%, #8a0000); box-shadow: 0 0 0 1px #000, 0 0 6px var(--red), 0 0 14px rgba(255,38,38,.55); }
+@keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .15; } }
+
+/* ---------- Header ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  display: flex; align-items: center; gap: 24px; padding: 0 18px;
+  background: var(--brushed), linear-gradient(#1a1b1d, #0b0b0c 60%, #050505);
+  border-bottom: 1px solid #000; box-shadow: 0 1px 0 #2b2b2b, 0 6px 16px rgba(0,0,0,.6);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 250px; }
+.brand-mark { width: 16px; height: 16px; border: 3px solid var(--amber); transform: rotate(45deg); box-shadow: 0 0 10px rgba(255,171,0,.45); }
+.brand-name { font-family: var(--font-stencil); letter-spacing: .1em; text-transform: uppercase; font-size: 19px; color: #f2f2f2; }
+.brand-sub { font-family: var(--font-mono); color: var(--ink-faint); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #333; padding: 1px 5px; background: none; border-radius: 0; }
+.brand-sub:hover { color: var(--amber); border-color: var(--amber); }
+.tabs { display: flex; gap: 10px; align-items: center; }
+.header-tools { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.tool-label { color: var(--ink-faint); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+
+/* ---------- Push buttons (physical, press in) ---------- */
+.push {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px;
+  border: 1px solid #000; border-radius: 0;
+  background: var(--brushed), var(--key); color: #dcdcdc;
+  font-family: var(--font-cond); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+  text-shadow: 0 -1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.45), 0 4px 0 #0c0c0c, 0 5px 0 #000, 0 7px 8px rgba(0,0,0,.6);
+  transition: transform .06s, box-shadow .06s; white-space: nowrap;
+  clip-path: var(--chamfer-s);
+}
+.push:hover:not(:disabled) { color: #fff; }
+.push:active:not(:disabled), .push.pressed {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.08), 0 1px 0 #000;
+  background: var(--brushed), var(--key-on);
+}
+.push.amber { background: var(--brushed), linear-gradient(180deg, #ffc24d, #e08e00 50%, #c77700 52%, #d98a00); color: #1b1000; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.push.amber:active:not(:disabled) { background: var(--brushed), linear-gradient(#b86e00, #d68600); }
+.push.red { background: var(--brushed), linear-gradient(180deg, #ff5c4d, #d61f12 50%, #b81509 52%, #c91b0e); color: #fff; text-shadow: 0 -1px 0 #5a0000; }
+.push.red:active:not(:disabled) { background: var(--brushed), linear-gradient(#9c1006, #c01a0c); }
+.push:disabled { opacity: .45; cursor: not-allowed; }
+.push.small { padding: 4px 10px; font-size: 11.5px; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.45), 0 3px 0 #0c0c0c, 0 4px 0 #000; }
+.push.small:active:not(:disabled) { transform: translateY(3px); }
+
+/* Navigation: big push buttons with an LED and a stamped number plate */
+.nav-btn { padding: 8px 18px 8px 10px; font-size: 14px; }
+.nav-no { display: inline-block; padding: 1px 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; color: #111; background: var(--plate); box-shadow: inset 0 1px 1px rgba(0,0,0,.6); text-shadow: 0 1px 0 rgba(255,255,255,.4); line-height: 1.2; }
+.nav-btn.on { transform: translateY(4px); box-shadow: inset 0 2px 5px rgba(0,0,0,.75), 0 1px 0 #000; background: var(--brushed), var(--key-on); color: #fff; }
+
+/* ---------- Metal key rows (multi-choice): LED over the active key ---------- */
+.seg { display: inline-flex; gap: 3px; padding: 11px 4px 4px; background: #050505; border: 1px solid #222; box-shadow: inset 0 2px 4px #000; }
+.seg-btn {
+  position: relative; border: 1px solid #000; border-radius: 0; padding: 4px 10px;
+  background: var(--brushed), var(--key); color: #cfcfcf;
+  font-family: var(--font-cond); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  text-shadow: 0 -1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 0 #000;
+}
+.seg-btn::before {
+  content: ""; position: absolute; left: 50%; top: -9px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: #1a1a1a; box-shadow: 0 0 0 1px #000;
+}
+.seg-btn:hover:not(:disabled) { color: #fff; }
+.seg-btn.on { transform: translateY(2px); background: var(--brushed), var(--key-on); color: var(--amber); box-shadow: inset 0 2px 4px rgba(0,0,0,.8); }
+.seg-btn.on::before { background: radial-gradient(circle at 35% 30%, #e6ffe9, var(--green) 50%, #0a8a22); box-shadow: 0 0 0 1px #000, 0 0 6px var(--green); }
+.seg-btn:disabled { opacity: .4; cursor: not-allowed; }
+.seg.small .seg-btn { padding: 3px 8px; font-size: 11.5px; }
+.seg.tiny { padding: 9px 2px 2px; gap: 2px; }
+.seg.tiny .seg-btn { padding: 1px 6px; font-size: 11px; font-family: var(--font-mono); letter-spacing: 0; }
+.seg.tiny .seg-btn::before { top: -7px; width: 4px; height: 4px; margin-left: -2px; }
+
+/* ---------- Chips: small metal keys with an LED ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid #000; border-radius: 0;
+  background: var(--brushed), var(--key); color: #cfcfcf; padding: 3px 9px 3px 7px;
+  font-family: var(--font-cond); font-size: 12px; font-weight: 600; letter-spacing: .04em; white-space: nowrap;
+  text-shadow: 0 -1px 0 #000; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 0 #000;
+}
+.chip::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #1a1a1a; box-shadow: 0 0 0 1px #000; }
+.chip:hover:not(:disabled) { color: #fff; }
+.chip.on { transform: translateY(2px); background: var(--brushed), var(--key-on); color: var(--amber); box-shadow: inset 0 2px 4px rgba(0,0,0,.8); }
+.chip.on::before { background: radial-gradient(circle at 35% 30%, #fff1cc, var(--amber) 50%, #a35d00); box-shadow: 0 0 0 1px #000, 0 0 6px var(--amber); }
+.chip:disabled { cursor: default; }
+.chips.small .chip { padding: 2px 7px 2px 6px; font-size: 11.5px; }
+
+/* ---------- Flip switch with LED ---------- */
+.toggle {
+  display: inline-flex; align-items: center; gap: 7px; padding: 2px 4px; border: 0; background: none;
+  font-family: var(--font-cond); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #cfcfcf;
+}
+.toggle:disabled { opacity: .4; cursor: not-allowed; }
+.flip {
+  position: relative; flex: none; width: 38px; height: 20px;
+  background: #070707;
+  border: 1px solid #333; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,.08);
+}
+.flip::before { /* the slot */ content: ""; position: absolute; left: 7px; right: 7px; top: 8px; height: 3px; background: #000; box-shadow: inset 0 1px 1px #000; }
+.lever {
+  position: absolute; top: 2px; left: 3px; width: 15px; height: 14px;
+  background: var(--brushed), linear-gradient(90deg, #6e7379, #d6dade 40%, #9aa0a6 60%, #50555b);
+  border: 1px solid #000; box-shadow: 0 2px 2px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.6);
+  transition: left .12s;
+}
+.toggle.on .lever { left: 18px; }
+.tg-side { color: var(--ink-faint); white-space: nowrap; }
+.tg-side.active { color: var(--amber); }
+.tg-label { color: #dcdcdc; }
+.toggle.on .tg-label { color: #fff; }
+
+/* Text links become small engraved buttons elsewhere; this stays for inline actions */
+.link-btn { border: 0; background: none; color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; font-size: 12.5px; padding: 4px; }
+.link-btn:hover { color: var(--ink); }
+.big-btn { font-size: 15px; padding: 12px 24px; }
+
+/* ---------- Badges ---------- */
+.badge { display: inline-block; padding: 0 6px; border-radius: 0; font-family: var(--font-cond); font-size: 11px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; line-height: 1.6; }
+.badge.hard { background: #2a0504; color: #ff8a80; border: 1px solid #ff3b30; }
+.badge.soft { background: #251800; color: #ffcc66; border: 1px solid #8a5c00; }
+.badge.soft.active { background: #3d2700; border-color: var(--amber); color: #ffd27a; }
+.badge.info { background: #00222a; color: #7fe7ff; border: 1px solid #0a8aa8; }
+
+/* ---------- Weapon names ---------- */
+.part-name { display: inline-flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.name-main { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name-type { font-size: 11px; color: var(--ink-faint); }
+.name-main.editable { cursor: text; border-bottom: 1px dashed rgba(255,171,0,.7); }
+.name-main.editable:hover { color: var(--amber); }
+.pen { margin-left: 5px; font-size: 11px; color: var(--amber); }
+.name-input { font: inherit; font-weight: 600; width: 100%; max-width: 220px; padding: 2px 5px; border-radius: 0; border: 1px solid var(--amber); background: #000; color: var(--ink); }
+
+/* ---------- Animation helpers ---------- */
+.float-delta {
+  position: absolute; left: 100%; top: -4px; margin-left: 6px; white-space: nowrap; pointer-events: none;
+  font-family: var(--font-mono); font-size: 15px; padding: 0 6px; border-radius: 0;
+  animation: floatIn 1.6s cubic-bezier(.2,.8,.2,1) forwards; z-index: 5;
+}
+.float-delta.good { color: #001a05; background: var(--green); }
+.float-delta.bad { color: #fff; background: var(--red); }
+@keyframes floatIn {
+  0% { opacity: 0; transform: translate(26px, -8px) scale(.9); }
+  18% { opacity: 1; transform: translate(0, 0) scale(1.05); }
+  70% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-14px, 0) scale(.95); }
+}
+.shake { animation: shake .38s; }
+@keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+
+.toast {
+  position: fixed; left: 50%; top: calc(var(--header-h) + 14px); transform: translate(-50%, -12px); z-index: 100;
+  display: flex; align-items: center; gap: 9px;
+  max-width: 600px; padding: 9px 16px; border-radius: 0; font-family: var(--font-cond); font-weight: 600; font-size: 13.5px; letter-spacing: .02em;
+  background: #050505; color: var(--ink); border: 1px solid #3a3a3a; box-shadow: 0 10px 30px rgba(0,0,0,.7);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; clip-path: var(--chamfer-s);
+}
+.toast::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.warn { border-color: var(--amber); }
+.toast.warn::before { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: blink 1s infinite; }
+.toast.ok { border-color: #0a8a22; }
+.toast.ok::before { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+.boot-error { max-width: 640px; margin: 80px auto; padding: 24px; border: 1px solid var(--line); background: #0b0b0b; }
+.boot-error pre { white-space: pre-wrap; color: var(--ink-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ?still=1: no motion, for screenshots */
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }

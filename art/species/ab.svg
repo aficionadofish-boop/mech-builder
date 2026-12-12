@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" data-species="ab">
+  <!-- Artificial Being: angular android, visor slit, glowing Core in the chest. -->
+  <style>[data-species="ab"] .fig{fill:#0a1224} [data-species="ab"] .glow{fill:#7dffc4}</style>
+  <g class="fig">
+    <path d="M80 22 L120 22 L124 64 L112 74 L88 74 L76 64 Z"/>
+    <rect x="93" y="74" width="14" height="10"/>
+    <path d="M58 86 L142 86 L146 112 L134 150 L124 206 L76 206 L66 150 L54 112 Z"/>
+    <path d="M56 90 L44 98 L42 158 L46 160 L42 222 L54 222 L56 162 L60 160 L62 112 Z"/>
+    <path d="M144 90 L156 98 L158 158 L154 160 L158 222 L146 222 L144 162 L140 160 L138 112 Z"/>
+    <path d="M78 206 L122 206 L128 228 L72 228 Z"/>
+    <path d="M72 228 L96 228 L94 310 L90 312 L92 400 L70 402 L72 312 L70 310 Z"/>
+    <path d="M104 228 L128 228 L130 310 L128 312 L130 402 L108 400 L110 312 L106 310 Z"/>
+    <path d="M64 396 L94 394 L96 410 L60 410 Z"/>
+    <path d="M106 394 L136 396 L140 410 L104 410 Z"/>
+  </g>
+  <rect class="glow" x="84" y="42" width="32" height="5" rx="1"/>
+  <circle class="glow" cx="100" cy="124" r="9" opacity=".95"/>
+</svg>
