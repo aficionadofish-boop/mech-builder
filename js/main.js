@@ -1,5 +1,6 @@
 // Boot: load data, apply a shared build (#b=...) or a demo state (?demo=...), wire the header, mount the three screens.
 import { h, $ } from './ui/dom.js';
+import { loadText, translateTree, tx } from './ui/text.js';
 import { toast } from './ui/anim.js';
 import { getState, update, subscribe, replaceState, defaultState, buildOf, loadBuild, hasContent } from './state.js';
 import { loadData } from './data.js';
@@ -16,7 +17,21 @@ const PAPER = { A4: { size: 'A4 landscape', zoom: 0.755 }, A3: { size: 'A3 lands
 
 let roster = null;
 
+// Errors: noted on <body data-error> for the site kit's check; shown as a banner only in a local preview.
+function showError(msg) {
+  document.body.dataset.error = msg;
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  let el = document.getElementById('site-error');
+  if (!el) { el = h('div', { id: 'site-error', class: 'boot-error', role: 'alert' }); document.body.prepend(el); }
+  el.textContent = `Something went wrong on this page: ${msg}`;
+}
+window.addEventListener('error', e => { if (!e.filename || e.filename.startsWith(location.origin)) showError(e.message); });
+window.addEventListener('unhandledrejection', e => showError(String((e.reason && e.reason.message) || e.reason)));
+
 async function boot() {
+  await loadText();
+  translateTree(document.body);
+  document.title = tx(document.title);
   let data;
   try {
     data = await loadData();
@@ -25,6 +40,7 @@ async function boot() {
       h('h2', null, 'The data files did not load'),
       h('p', null, 'Browsers block loading files from a file:// address. Start the site with serve.cmd (double-click), or any local web server, then open http://localhost:8000.'),
       h('pre', null, String(e))));
+    document.body.dataset.error = `data did not load: ${e}`;
     return;
   }
 
@@ -144,7 +160,7 @@ function renderHeader() {
   const lamp = $('#roster-led');
   if (lamp && s) {
     lamp.classList.toggle('on', s.state === 'unsaved' || s.state === 'changed');
-    $('#btn-roster').title = `Saved builds, JSON export and import, share links${s.state === 'saved' ? ' · saved' : s.state === 'empty' ? '' : ' · unsaved changes'}`;
+    $('#btn-roster').title = tx(`Saved builds, JSON export and import, share links${s.state === 'saved' ? ' · saved' : s.state === 'empty' ? '' : ' · unsaved changes'}`);
   }
 }
 
@@ -155,7 +171,7 @@ document.addEventListener('click', e => {
   if (m) update(s => { s.nameMode = m.dataset.mode; });
   if (e.target.closest('#btn-roster')) roster?.open();
   if (e.target.closest('#btn-about')) roster?.open({ focus: '#about' });
-  if (e.target.closest('#reset-all') && window.confirm('Start over? This clears the pilot and the mech on screen. Builds saved in the roster stay.')) {
+  if (e.target.closest('#reset-all') && window.confirm(tx('Start over? This clears the pilot and the mech on screen. Builds saved in the roster stay.'))) {
     const keep = getState();
     replaceState({ ...defaultState(), view: keep.view === 'sheet' ? 'pilot' : keep.view, nameMode: keep.nameMode });
   }

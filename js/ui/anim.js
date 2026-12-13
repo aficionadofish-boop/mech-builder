@@ -1,5 +1,6 @@
 // Small animation helpers: number tweens and floating "+10" deltas.
 import { h, signed } from './dom.js';
+import { tx } from './text.js';
 
 const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,7 +41,7 @@ export function toast(text, kind = 'warn') {
   let el = document.getElementById('toast');
   if (!el) { el = h('div', { id: 'toast', role: 'status' }); document.body.append(el); }
   el.className = `toast ${kind} show`;
-  el.textContent = text;
+  el.textContent = tx(text);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }

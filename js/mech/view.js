@@ -1,5 +1,6 @@
 // Screen 2: the hangar. Blueprint sheet with the frame drawn in chalk, meters, installed list, catalogue.
 import { h, clear, loadSvg, fitToHull } from '../ui/dom.js';
+import { tx } from '../ui/text.js';
 import { shake, toast } from '../ui/anim.js';
 import { getState, update } from '../state.js';
 import { nameEl, weaponName } from '../names.js';
@@ -234,7 +235,7 @@ export function mountMech(root, data) {
       }, b.name, h('span', { class: 'bulk-cost' }, b.cost ? `${b.cost}` : 'free')));
     }
     const sel = data.bulkhead[cur];
-    bulkNote.textContent = `${sel.name}: ${sel.effect}.`;
+    bulkNote.textContent = tx(`${sel.name}: ${sel.effect}.`);
   }
 
   // Stamped metal ID plate at the end of the instrument panel.
@@ -269,7 +270,7 @@ export function mountMech(root, data) {
     );
   }
 
-  function confirmClear() { return getState().mech.parts.length < 3 || window.confirm('Remove every part and the frame?'); }
+  function confirmClear() { return getState().mech.parts.length < 3 || window.confirm(tx('Remove every part and the frame?')); }
 
   // Free parts from the backstory path: install (free, their grade) or sell at half the list price.
   function renderTray(st, c, r) {

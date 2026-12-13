@@ -1,4 +1,7 @@
 // Tiny DOM helpers: h() for HTML, s() for SVG. No framework.
+// Text and the title/placeholder/aria-label/alt attributes pass through tx() (page text replacements, ui/text.js).
+import { tx, TEXT_ATTRS, translateTree } from './text.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function apply(el, attrs) {
@@ -13,7 +16,8 @@ function apply(el, attrs) {
     }
     else if (k === 'dataset') Object.assign(el.dataset, v);
     else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
-    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'html') { el.innerHTML = v; translateTree(el); }
+    else if (TEXT_ATTRS.includes(k) && typeof v === 'string') el.setAttribute(k, tx(v));
     else el.setAttribute(k, v === true ? '' : v);
   }
   return el;
@@ -22,7 +26,7 @@ function apply(el, attrs) {
 function append(el, children) {
   for (const c of children.flat(Infinity)) {
     if (c === null || c === undefined || c === false) continue;
-    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    el.append(c instanceof Node ? c : document.createTextNode(tx(String(c))));
   }
   return el;
 }

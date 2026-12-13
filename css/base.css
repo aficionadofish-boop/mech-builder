@@ -240,3 +240,4 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2
 
 /* ?still=1: no motion, for screenshots */
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+#site-error { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; max-width: none; margin: 0; padding: 10px 16px; border: 0; border-bottom: 2px solid #ff5a46; background: #2a0b08; color: #ffd6cf; font-weight: 600; }

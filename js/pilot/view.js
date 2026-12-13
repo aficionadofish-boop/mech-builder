@@ -1,5 +1,6 @@
 // Screen 1: the recruiter's front hall.
 import { h, clear, loadSvg } from '../ui/dom.js';
+import { tx } from '../ui/text.js';
 import { getState, update } from '../state.js';
 import { tally } from './tally.js';
 import { createChart } from './chart.js';
@@ -50,7 +51,7 @@ export function mountPilot(root, data) {
   let lastSpecies;
   function renderFigure(t) {
     const sp = t.species;
-    figTag.textContent = sp ? sp.name : 'Pick a species';
+    figTag.textContent = sp ? sp.name : tx('Pick a species');
     figure.classList.toggle('empty', !sp);
     if ((sp?.id ?? null) === lastSpecies) return;
     lastSpecies = sp?.id ?? null;

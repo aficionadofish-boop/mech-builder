@@ -2,6 +2,7 @@
 // JSON export and import (checked by the engine's sanitizeBuild, problems listed before loading), share links,
 // and the About plate. Opens from the header's Roster key.
 import { h, clear } from '../ui/dom.js';
+import { tx } from '../ui/text.js';
 import { led } from '../ui/controls.js';
 import { toast } from '../ui/anim.js';
 import { getState, update, buildOf, loadBuild, hasContent } from '../state.js';
@@ -40,7 +41,7 @@ export function createRoster(data) {
   function confirmReplace() {
     const s = status();
     if (s.state === 'unsaved' || s.state === 'changed') {
-      return window.confirm('The build on screen has changes that are not in the roster. Replace it anyway?');
+      return window.confirm(tx('The build on screen has changes that are not in the roster. Replace it anyway?'));
     }
     return true;
   }
